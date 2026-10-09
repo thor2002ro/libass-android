@@ -116,6 +116,18 @@ class AssHandler(
     /** The player this handler is attached to. */
     private lateinit var player: ExoPlayer
 
+    private fun getVideoColorSpace(format: Format): AssVideoColorSpace {
+        // Same guess as Aegisub when the video doesn't specify its matrix
+        val colorSpace = format.colorInfo?.colorSpace?.takeIf { it != Format.NO_VALUE }
+            ?: if (format.width > 1024 || format.height >= 600) C.COLOR_SPACE_BT709 else C.COLOR_SPACE_BT601
+        val fullRange = format.colorInfo?.colorRange == C.COLOR_RANGE_FULL
+        return when (colorSpace) {
+            C.COLOR_SPACE_BT601 -> if (fullRange) AssVideoColorSpace.BT601_PC else AssVideoColorSpace.BT601_TV
+            C.COLOR_SPACE_BT2020 -> if (fullRange) AssVideoColorSpace.BT2020_PC else AssVideoColorSpace.BT2020_TV
+            else -> if (fullRange) AssVideoColorSpace.BT709_PC else AssVideoColorSpace.BT709_TV
+        }
+    }
+
     /** Removed from the player in [release]. */
     private val analyticsListener = object : AnalyticsListener {
         // The format the decoder gets is the variant that is actually played (adaptive streams
@@ -195,7 +207,7 @@ class AssHandler(
             // When media without external subtitles, format id will not change.
             // When media with external subtitles, format will become like 1:1 .
             // So to compat both situation, we extract the actual id after the colon.
-            if (format?.id?.substringAfter(":") == it.key) {
+            if (format?.id == it.key || format?.id?.substringAfter(":") == it.key) {
                 it.value
             } else {
                 null
@@ -364,38 +376,13 @@ class AssHandler(
      * Retrieves the selected video track, if any.
      */
     private fun getSelectedVideoTrack(tracks: Tracks): Format? {
-        val group = tracks.groups.find { group ->
-            if (group.isSelected) {
-                (0 until group.length).any { index ->
-                    val track = group.getTrackFormat(index)
-                    MimeTypes.isVideo(track.sampleMimeType)
-                }
-            } else {
-                false
+        return tracks.groups.asSequence()
+            .flatMap { group ->
+                (0 until group.length).asSequence()
+                    .filter(group::isTrackSelected)
+                    .map(group::getTrackFormat)
             }
-        } ?: return null
-        // With adaptive streams, several tracks of the group can be selected: which one is played
-        // is only known once the decoder gets it.
-        val index = (0 until group.length).firstOrNull { group.isTrackSelected(it) } ?: 0
-        return group.getTrackFormat(index)
-    }
-
-    /**
-     * Retrieves the color space the decoder converts the video to RGB with. When the video doesn't
-     * tell, it's what Android's decoders assume (ColorUtils::setDefaultCodecColorAspectsIfNeeded):
-     * BT.2020 from 4K on, BT.601 up to 720x576, BT.709 in between, and limited range.
-     * @param format The format of the video track.
-     */
-    private fun getVideoColorSpace(format: Format): AssVideoColorSpace {
-        // Same guess as Aegisub when the video doesn't specify its matrix
-        val colorSpace = format.colorInfo?.colorSpace?.takeIf { it != Format.NO_VALUE }
-            ?: if (format.width > 1024 || format.height >= 600) C.COLOR_SPACE_BT709 else C.COLOR_SPACE_BT601
-        val fullRange = format.colorInfo?.colorRange == C.COLOR_RANGE_FULL
-        return when (colorSpace) {
-            C.COLOR_SPACE_BT601 -> if (fullRange) AssVideoColorSpace.BT601_PC else AssVideoColorSpace.BT601_TV
-            C.COLOR_SPACE_BT2020 -> if (fullRange) AssVideoColorSpace.BT2020_PC else AssVideoColorSpace.BT2020_TV
-            else -> if (fullRange) AssVideoColorSpace.BT709_PC else AssVideoColorSpace.BT709_TV
-        }
+            .firstOrNull { track -> MimeTypes.isVideo(track.sampleMimeType) }
     }
 
     /**
@@ -404,16 +391,13 @@ class AssHandler(
      * @return The ID of the selected ASS track, or null if none.
      */
     private fun getSelectedAssTrack(tracks: Tracks): Format? {
-        return tracks.groups.find { group ->
-            if (group.isSelected) {
-                (0 until group.length).any { index ->
-                    val track = group.getTrackFormat(index)
-                    track.sampleMimeType == TEXT_SSA || track.codecs == TEXT_SSA
-                }
-            } else {
-                false
+        return tracks.groups.asSequence()
+            .flatMap { group ->
+                (0 until group.length).asSequence()
+                    .filter(group::isTrackSelected)
+                    .map(group::getTrackFormat)
             }
-        }?.getTrackFormat(0)
+            .firstOrNull { track -> track.sampleMimeType == TEXT_SSA || track.codecs == TEXT_SSA }
     }
 
     /**

@@ -7,7 +7,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "ass/ass.h"
-#include "fontconfig/fontconfig.h"
 #include "GLES2/gl2.h"
 #include "GLES2/gl2ext.h"
 #include "AssOverlay.h"
