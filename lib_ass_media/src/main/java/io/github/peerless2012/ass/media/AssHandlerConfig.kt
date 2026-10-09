@@ -29,5 +29,10 @@ data class AssHandlerConfig(
      * as static tags and moving events sit at their default position. Timing, text, styles, \pos and
      * drawings are kept.
      */
-    val dropAllAnimations: Boolean = false
+    val dropAllAnimations: Boolean = false,
+
+    /**
+     * Optional stats collector owned by the app.
+     */
+    val performanceStatsCollector: AssPerformanceStatsCollector? = null,
 )
