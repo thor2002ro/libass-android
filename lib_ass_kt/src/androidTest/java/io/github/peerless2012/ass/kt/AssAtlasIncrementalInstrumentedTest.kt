@@ -122,6 +122,51 @@ class AssAtlasIncrementalInstrumentedTest {
         }
     }
 
+    @Test
+    fun twoWorkerRendererMatchesSerialAtlasOutput() {
+        Ass().use { ass ->
+            ass.createTrack().use { track ->
+                track.readBuffer(
+                    script(
+                        "{\\move(40,80,300,80,0,1000)}Moving\\N" +
+                            "{\\blur2\\bord3\\shad2}Blurred",
+                    ).toByteArray(Charsets.UTF_8),
+                )
+                ass.createRender().use { serial ->
+                    ass.createRender().use { threaded ->
+                        listOf(serial, threaded).forEach { render ->
+                            render.setStorageSize(640, 360)
+                            render.setFrameSize(640, 360)
+                            render.setTrack(track)
+                        }
+
+                        assertEquals(1, serial.setThreads(1))
+                        assertEquals(2, threaded.setThreads(2))
+
+                        val serialFrame = serial.renderIncremental(500)
+                        val threadedFrame = threaded.renderIncremental(500)
+
+                        assertEquals(serialFrame.changed, threadedFrame.changed)
+                        assertTrue(serialFrame.pageWidths.contentEquals(threadedFrame.pageWidths))
+                        assertTrue(serialFrame.pageHeights.contentEquals(threadedFrame.pageHeights))
+                        assertTrue(serialFrame.quads.contentEquals(threadedFrame.quads))
+                        val serialPages = requireNotNull(serialFrame.pages)
+                        val threadedPages = requireNotNull(threadedFrame.pages)
+                        assertEquals(serialPages.size, threadedPages.size)
+                        serialPages.indices.forEach { index ->
+                            assertTrue(
+                                "atlas page $index differs between one and two workers",
+                                serialPages[index].toByteArray().contentEquals(
+                                    threadedPages[index].toByteArray(),
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private fun AssRender.renderIncremental(time: Long, forceReplacement: Boolean = false): AssAtlasFrame =
         requireNotNull(
             renderAtlasFrame(
@@ -161,4 +206,8 @@ class AssAtlasIncrementalInstrumentedTest {
         Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         Dialogue: 0,0:00:00.00,0:00:05.00,Default,,0,0,0,,$text
     """.trimIndent()
+
+    private fun java.nio.ByteBuffer.toByteArray(): ByteArray = duplicate().apply { clear() }.let {
+        ByteArray(it.remaining()).also(it::get)
+    }
 }
