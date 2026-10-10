@@ -368,12 +368,29 @@ class AssHandler(
         return frame
     }
 
-    internal fun renderAtlasFrame(timeMs: Long, maxAtlasSize: Int): AssAtlasFrame? {
+    internal fun renderAtlasFrame(
+        timeMs: Long,
+        maxAtlasSize: Int,
+        allowIncremental: Boolean = false,
+        forceReplacement: Boolean = false,
+    ): AssAtlasFrame? {
         val render = render ?: return null
         val stats = config.performanceStatsCollector
-            ?: return render.renderAtlasFrame(timeMs, maxAtlasSize, videoColorSpace)
+            ?: return render.renderAtlasFrame(
+                timeMs,
+                maxAtlasSize,
+                allowIncremental,
+                forceReplacement,
+                videoColorSpace,
+            )
         val startedNs = System.nanoTime()
-        val frame = render.renderAtlasFrame(timeMs, maxAtlasSize, videoColorSpace)
+        val frame = render.renderAtlasFrame(
+            timeMs,
+            maxAtlasSize,
+            allowIncremental,
+            forceReplacement,
+            videoColorSpace,
+        )
         stats.record(System.nanoTime() - startedNs, frame)
         return frame
     }
