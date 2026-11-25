@@ -1,5 +1,5 @@
 diff --git a/configure.ac b/configure.ac
-index 50085c4ab7b6b0ba2ff697674ecdd6115344419f..543ec389ea5c76130b3bc83e29e85c62d93b666f 100644
+index 50085c4..543ec38 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -13,10 +13,10 @@ AM_PROG_CC_C_O
@@ -100,7 +100,7 @@ index 50085c4ab7b6b0ba2ff697674ecdd6115344419f..543ec389ea5c76130b3bc83e29e85c62
          AC_MSG_RESULT([yes])
          AC_MSG_CHECKING([for Win32 desktop APIs])
 diff --git a/libass/Makefile_library.am b/libass/Makefile_library.am
-index e6554e28d5e71f8263346e36d8626436f19ec2f8..72ec4dd66512af8bd3157e3e0f44e6f5233999de 100644
+index e6554e2..72ec4dd 100644
 --- a/libass/Makefile_library.am
 +++ b/libass/Makefile_library.am
 @@ -9,7 +9,7 @@ noinst_LTLIBRARIES += libass/libass_internal.la
@@ -113,7 +113,7 @@ index e6554e28d5e71f8263346e36d8626436f19ec2f8..72ec4dd66512af8bd3157e3e0f44e6f5
      libass/ass_types.h libass/ass.h libass/ass_priv.h libass/ass.c \
      libass/ass_library.h libass/ass_library.c \
 diff --git a/libass/ass.h b/libass/ass.h
-index a1b546b8431a038ccfdb8a4e35fe31c79a705e45..c993192c38fee19144e9d8568ae6ba726506f096 100644
+index a1b546b..c993192 100644
 --- a/libass/ass.h
 +++ b/libass/ass.h
 @@ -24,7 +24,7 @@
@@ -147,7 +147,7 @@ index a1b546b8431a038ccfdb8a4e35fe31c79a705e45..c993192c38fee19144e9d8568ae6ba72
   * \brief Set the source image size in pixels.
   * This affects some ASS tags like e.g. 3D transforms and
 diff --git a/libass/ass_cache.c b/libass/ass_cache.c
-index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a72e98f21d 100644
+index d9bd0c6..8ee935b 100644
 --- a/libass/ass_cache.c
 +++ b/libass/ass_cache.c
 @@ -23,12 +23,12 @@
@@ -220,7 +220,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      .key_size = sizeof(BitmapHashKey),
      .value_size = sizeof(Bitmap)
  };
-@@ -150,13 +162,9 @@ static bool composite_key_move(void *dst, void *src)
+@@ -153,13 +165,9 @@ static bool composite_key_move(void *dst, void *src)
      return true;
  }
  
@@ -235,7 +235,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      for (size_t i = 0; i < k->bitmap_count; i++) {
          ass_cache_dec_ref(k->bitmaps[i].bm);
          ass_cache_dec_ref(k->bitmaps[i].bm_o);
-@@ -164,14 +172,23 @@ static void composite_destruct(void *key, void *value)
+@@ -167,14 +175,23 @@ static void composite_destruct(void *key, void *value)
      free(k->bitmaps);
  }
  
@@ -260,7 +260,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      .key_size = sizeof(CompositeHashKey),
      .value_size = sizeof(CompositeHashValue)
  };
-@@ -229,12 +246,9 @@ static bool outline_key_move(void *dst, void *src)
+@@ -232,12 +249,9 @@ static bool outline_key_move(void *dst, void *src)
      return true;
  }
  
@@ -274,7 +274,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      switch (k->type) {
      case OUTLINE_GLYPH:
          ass_cache_dec_ref(k->u.glyph.font);
-@@ -250,14 +264,22 @@ static void outline_destruct(void *key, void *value)
+@@ -253,14 +267,22 @@ static void outline_destruct(void *key, void *value)
      }
  }
  
@@ -298,7 +298,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      .key_size = sizeof(OutlineHashKey),
      .value_size = sizeof(OutlineHashValue)
  };
-@@ -275,7 +297,7 @@ static bool face_size_metrics_key_move(void *dst, void *src)
+@@ -278,7 +300,7 @@ static bool face_size_metrics_key_move(void *dst, void *src)
      return true;
  }
  
@@ -307,7 +307,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  {
      FaceSizeMetricsHashKey *k = key;
      ass_cache_dec_ref(k->font);
-@@ -287,8 +309,8 @@ const CacheDesc face_size_metrics_cache_desc = {
+@@ -290,8 +312,8 @@ const CacheDesc face_size_metrics_cache_desc = {
      .hash_func = face_size_metrics_hash,
      .compare_func = face_size_metrics_compare,
      .key_move_func = face_size_metrics_key_move,
@@ -317,7 +317,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      .key_size = sizeof(FaceSizeMetricsHashKey),
      .value_size = sizeof(FT_Size_Metrics)
  };
-@@ -306,7 +328,7 @@ static bool glyph_metrics_key_move(void *dst, void *src)
+@@ -309,7 +331,7 @@ static bool glyph_metrics_key_move(void *dst, void *src)
      return true;
  }
  
@@ -326,7 +326,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  {
      GlyphMetricsHashKey *k = key;
      ass_cache_dec_ref(k->font);
-@@ -318,8 +340,8 @@ const CacheDesc glyph_metrics_cache_desc = {
+@@ -321,8 +343,8 @@ const CacheDesc glyph_metrics_cache_desc = {
      .hash_func = glyph_metrics_hash,
      .compare_func = glyph_metrics_compare,
      .key_move_func = glyph_metrics_key_move,
@@ -336,7 +336,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      .key_size = sizeof(GlyphMetricsHashKey),
      .value_size = sizeof(FT_Glyph_Metrics)
  };
-@@ -330,19 +352,40 @@ const CacheDesc glyph_metrics_cache_desc = {
+@@ -333,18 +355,39 @@ const CacheDesc glyph_metrics_cache_desc = {
  typedef struct cache_item {
      Cache *cache;
      const CacheDesc *desc;
@@ -356,7 +356,6 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  } CacheItem;
  
  struct cache {
-     unsigned buckets;
 -    CacheItem **map;
 +    CacheItem *_Atomic *map;
      CacheItem *queue_first, **queue_last;
@@ -380,13 +379,13 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 +#endif
  };
  
- #define CACHE_ALIGN 8
-@@ -374,86 +417,229 @@ Cache *ass_cache_create(const CacheDesc *desc)
+ #define CACHE_BUCKETS 0x10000
+@@ -376,86 +419,232 @@ Cache *ass_cache_create(const CacheDesc *desc)
          return NULL;
      }
  
 +#if ENABLE_THREADS
-+    for (size_t i = 0; i < cache->buckets; i++)
++    for (size_t i = 0; i < CACHE_BUCKETS; i++)
 +        atomic_init(&cache->map[i], NULL);
 +
 +    atomic_init(&cache->cache_size, 0);
@@ -418,22 +417,25 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 +    free(client);
 +}
 +
-+void ass_cache_client_set_clear(CacheClientSet *set)
++void ass_cache_client_set_clear(CacheClientSet *set, CacheClient *keep)
 +{
 +    CacheClient *client = set->first_client;
 +
 +    while (client) {
 +        CacheClient *next = client->next;
-+        cache_client_done(client);
++        if (client != keep)
++            cache_client_done(client);
 +        client = next;
 +    }
 +
-+    set->first_client = NULL;
++    set->first_client = keep;
++    if (keep)
++        keep->next = NULL;
 +}
 +
 +void ass_cache_client_set_done(CacheClientSet *set)
 +{
-+    ass_cache_client_set_clear(set);
++    ass_cache_client_set_clear(set, NULL);
 +
 +#if ENABLE_THREADS
 +    pthread_mutex_destroy(&set->mutex);
@@ -453,7 +455,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 +    }
 +
 +    if (pthread_cond_init(&client->cond, NULL) != 0) {
-+        pthread_cond_destroy(&client->cond);
++        pthread_mutex_destroy(&client->mutex);
 +        free(client);
 +        return NULL;
 +    }
@@ -476,7 +478,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  {
      const CacheDesc *desc = cache->desc;
      size_t key_offs = CACHE_ITEM_SIZE + align_cache(desc->value_size);
--    unsigned bucket = desc->hash_func(key, ASS_HASH_INIT) % cache->buckets;
+-    unsigned bucket = desc->hash_func(key, ASS_HASH_INIT) % CACHE_BUCKETS;
 -    CacheItem *item = cache->map[bucket];
 -    while (item) {
 -        if (desc->compare_func(key, (char *) item + key_offs)) {
@@ -492,7 +494,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 -                cache->queue_last = &item->queue_next;
 -                item->queue_next = NULL;
 +    ass_hashcode hash = desc->hash_func(key, ASS_HASH_INIT);
-+    unsigned bucket = hash % cache->buckets;
++    unsigned bucket = hash % CACHE_BUCKETS;
 +
 +    CacheItem *_Atomic *bucketptr = &cache->map[bucket];
 +    CacheItem *stop_at = NULL;
@@ -662,7 +664,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  }
  
  void *ass_cache_key(void *value)
-@@ -464,9 +650,13 @@ void *ass_cache_key(void *value)
+@@ -466,9 +655,13 @@ void *ass_cache_key(void *value)
  
  static inline void destroy_item(const CacheDesc *desc, CacheItem *item)
  {
@@ -678,7 +680,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
      free(item);
  }
  
-@@ -475,8 +665,17 @@ void ass_cache_inc_ref(void *value)
+@@ -477,8 +670,17 @@ void ass_cache_inc_ref(void *value)
      if (!value)
          return;
      CacheItem *item = value_to_item(value);
@@ -698,7 +700,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  }
  
  void ass_cache_dec_ref(void *value)
-@@ -484,72 +683,118 @@ void ass_cache_dec_ref(void *value)
+@@ -486,76 +688,128 @@ void ass_cache_dec_ref(void *value)
      if (!value)
          return;
      CacheItem *item = value_to_item(value);
@@ -707,12 +709,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 -        return;
 +    dec_ref_item(item);
 +}
- 
--    Cache *cache = item->cache;
--    if (cache) {
--        if (item->next)
--            item->next->prev = item->prev;
--        *item->prev = item->next;
++
 +void ass_cache_promote(CacheClientSet *set)
 +{
 +    for (CacheClient *client = set->first_client; client; client = client->next) {
@@ -731,17 +728,25 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 +                if (item->queue_next)
 +                    item->queue_next->queue_prev = item->queue_prev;
 +                item->queue_next = NULL;
-+
+ 
+-    Cache *cache = item->cache;
+-    if (cache) {
+-        if (item->next)
+-            item->next->prev = item->prev;
+-        *item->prev = item->next;
 +                item->queue_prev = item->cache->queue_last;
 +                *item->cache->queue_last = item;
 +                item->cache->queue_last = &item->queue_next;
-+
-+                ASS_ASSERT2(item->queue_prev != &item->queue_next);
-+            }
  
 -        cache->cache_size -= item->size + (item->size == 1 ? 0 : CACHE_ITEM_SIZE);
++                ASS_ASSERT2(item->queue_prev != &item->queue_next);
++            }
++
 +            client->promote_first = item->promote_next;
 +            item->promote_next = NULL;
++#if ENABLE_THREADS
++            item->creating_client = NULL;
++#endif
 +        }
      }
 -    destroy_item(item->desc, item);
@@ -795,9 +800,6 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 +        item->prev = NULL;
 +        item->queue_prev = NULL;
 +        item->queue_next = NULL;
-+
-+        uintptr_t item_size = atomic_load_explicit(&item->size, memory_order_relaxed);
-+        atomic_fetch_sub_explicit(&cache->cache_size, item_size + (item_size == 1 ? 0 : CACHE_ITEM_SIZE), memory_order_relaxed);
  
 -        cache->cache_size -= item->size + (item->size == 1 ? 0 : CACHE_ITEM_SIZE);
 -        destroy_item(cache->desc, item);
@@ -806,6 +808,9 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
 -        cache->queue_first->queue_prev = &cache->queue_first;
 -    else
 -        cache->queue_last = &cache->queue_first;
++        uintptr_t item_size = atomic_load_explicit(&item->size, memory_order_relaxed);
++        atomic_fetch_sub_explicit(&cache->cache_size, item_size + (item_size == 1 ? 0 : CACHE_ITEM_SIZE), memory_order_relaxed);
++
 +        dec_ref_item(item);
 +    }
 +
@@ -814,7 +819,7 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  
  void ass_cache_empty(Cache *cache)
  {
-     for (int i = 0; i < cache->buckets; i++) {
+     for (int i = 0; i < CACHE_BUCKETS; i++) {
 -        CacheItem *item = cache->map[i];
 +        CacheItem *item = atomic_load_explicit(&cache->map[i], memory_order_relaxed);
          while (item) {
@@ -857,8 +862,15 @@ index a4f8fe513f52ff426765bf815dc46d52029ba177..9d86a770445bbf6bc0619e4e2b38a2a7
  }
  
  void ass_cache_done(Cache *cache)
+ {
++    if (!cache)
++        return;
++
+     ass_cache_empty(cache);
+     free(cache->map);
+     free(cache);
 diff --git a/libass/ass_cache.h b/libass/ass_cache.h
-index 105f878e4dc3702307e7337ac3ad4263216c3033..965a81637f30b99c14bf45a041a62266a75812cc 100644
+index 0b0d1d3..d2ff430 100644
 --- a/libass/ass_cache.h
 +++ b/libass/ass_cache.h
 @@ -24,8 +24,10 @@
@@ -910,7 +922,7 @@ index 105f878e4dc3702307e7337ac3ad4263216c3033..965a81637f30b99c14bf45a041a62266
 -void *ass_cache_peek(Cache *cache, const void *key);
 -void *ass_cache_get(Cache *cache, void *key, void *priv);
 +bool ass_cache_client_set_init(CacheClientSet *set);
-+void ass_cache_client_set_clear(CacheClientSet *set);
++void ass_cache_client_set_clear(CacheClientSet *set, CacheClient *keep);
 +void ass_cache_client_set_done(CacheClientSet *set);
 +CacheClient *ass_cache_client_create(CacheClientSet *set);
 +void *ass_cache_peek(Cache *cache, CacheClient *client, const void *key);
@@ -922,22 +934,31 @@ index 105f878e4dc3702307e7337ac3ad4263216c3033..965a81637f30b99c14bf45a041a62266
  void ass_cache_cut(Cache *cache, size_t max_size);
  void ass_cache_empty(Cache *cache);
  void ass_cache_done(Cache *cache);
+diff --git a/libass/ass_cache_template.h b/libass/ass_cache_template.h
+index b0a336a..308c70d 100644
+--- a/libass/ass_cache_template.h
++++ b/libass/ass_cache_template.h
+@@ -67,6 +67,7 @@ START(font, ass_font_desc )
+     GENERIC(unsigned, bold)
+     GENERIC(unsigned, italic)
+     GENERIC(int, vertical)  // @font vertical layout
++    GENERIC(unsigned, font_slot)
+ END(ASS_FontDesc)
+ 
+ // describes an outline bitmap
 diff --git a/libass/ass_font.c b/libass/ass_font.c
-index 0b3070a5c6bd78350c148685cc9f44cced3bfede..89255ed62588ede3d5230dbc72000d9b44373a3e 100644
+index 380d868..dd1c25a 100644
 --- a/libass/ass_font.c
 +++ b/libass/ass_font.c
-@@ -505,20 +505,25 @@ static int add_face(ASS_FontSelector *fontsel, ASS_Font *font, uint32_t ch)
+@@ -507,56 +507,74 @@ static int add_face(ASS_FontSelector *fontsel, ASS_Font *font, uint32_t ch)
      FT_Face face;
      int ret = -1;
  
 -    if (font->n_faces == ASS_FONT_MAX_FACES)
 -        return -1;
-+    ass_fontselect_lock(fontsel);
++    pthread_mutex_lock(&font->renderer->face_mutex);
 +
-+    AtomicInt n_faces = atomic_load_explicit(&font->n_faces, memory_order_acquire);
-+
-+    if (n_faces == ASS_FONT_MAX_FACES)
-+        goto cleanup;
++    int n_faces = font->n_faces;
  
      path = ass_font_select(fontsel, font, &index,
              &postscript_name, &uid, &stream, ch);
@@ -947,8 +968,9 @@ index 0b3070a5c6bd78350c148685cc9f44cced3bfede..89255ed62588ede3d5230dbc72000d9b
 +        goto cleanup;
  
 -    for (i = 0; i < font->n_faces; i++) {
+-        if (font->faces_uid[i] == uid) {
 +    for (i = 0; i < n_faces; i++) {
-         if (font->faces_uid[i] == uid) {
++        if (font->faces[i].uid == uid) {
              ass_msg(font->library, MSGL_INFO,
                      "Got a font face that already is available! Skipping.");
 -            return i;
@@ -957,7 +979,24 @@ index 0b3070a5c6bd78350c148685cc9f44cced3bfede..89255ed62588ede3d5230dbc72000d9b
          }
      }
  
-@@ -531,30 +536,33 @@ static int add_face(ASS_FontSelector *fontsel, ASS_Font *font, uint32_t ch)
++    // Shapers and cache keys retain indices, never pointers into this array.
++    if (n_faces == font->face_capacity) {
++        if (n_faces > INT_MAX / 2)
++            goto cleanup;
++        int capacity = n_faces ? 2 * n_faces : 2;
++        if (!ASS_REALLOC_ARRAY(font->faces, capacity))
++            goto cleanup;
++        font->face_capacity = capacity;
++    }
++
+     if (stream.func) {
+-        face = ass_face_stream(font->library, font->ftlibrary, path,
++        face = ass_face_stream(font->library, font->renderer->ftlibrary, path,
+                                &stream, index);
+     } else {
+-        face = ass_face_open(font->library, font->ftlibrary, path,
++        face = ass_face_open(font->library, font->renderer->ftlibrary, path,
+                              postscript_name, index);
      }
  
      if (!face)
@@ -970,20 +1009,21 @@ index 0b3070a5c6bd78350c148685cc9f44cced3bfede..89255ed62588ede3d5230dbc72000d9b
 -    font->faces[font->n_faces] = face;
 -    font->faces_uid[font->n_faces] = uid;
 -    if (!ass_create_hb_font(font, font->n_faces)) {
-+    font->faces[n_faces] = face;
-+    font->faces_uid[n_faces] = uid;
++    font->faces[n_faces].face = face;
++    font->faces[n_faces].uid = uid;
 +    if (!ass_create_hb_font(font, n_faces)) {
          FT_Done_Face(face);
 -        goto fail;
++        font->faces[n_faces].face = NULL;
 +        goto cleanup;
      }
  
 -    ret = font->n_faces++;
-+    atomic_store_explicit(&font->n_faces, n_faces + 1, memory_order_release);
++    font->n_faces++;
 +    ret = n_faces;
 +
 +cleanup:
-+    ass_fontselect_unlock(fontsel);
++    pthread_mutex_unlock(&font->renderer->face_mutex);
  
 -fail:
      return ret;
@@ -996,56 +1036,77 @@ index 0b3070a5c6bd78350c148685cc9f44cced3bfede..89255ed62588ede3d5230dbc72000d9b
 +ASS_Font *ass_font_new(struct render_context *context, ASS_FontDesc *desc)
  {
 -    ASS_Font *font = ass_cache_get(render_priv->cache.font_cache, desc, render_priv);
++    // Keep mutable FreeType faces and HarfBuzz fonts exclusive to this context.
++    desc->font_slot = context->font_slot;
 +    ASS_Font *font = ass_cache_get(context->renderer->cache.font_cache, context->cache_client, desc, context->renderer);
      if (!font)
          return NULL;
      if (font->library)
-@@ -568,17 +576,27 @@ size_t ass_font_construct(void *key, void *value, void *priv)
+@@ -570,16 +588,13 @@ size_t ass_font_construct(void *key, void *value, void *priv)
      ASS_FontDesc *desc = key;
      ASS_Font *font = value;
  
 -    font->library = render_priv->library;
-     font->ftlibrary = render_priv->ftlibrary;
+-    font->ftlibrary = render_priv->ftlibrary;
 -    font->n_faces = 0;
-+    atomic_init(&font->n_faces, 0);
-     font->desc.family = desc->family;
-     font->desc.bold = desc->bold;
-     font->desc.italic = desc->italic;
-     font->desc.vertical = desc->vertical;
- 
-+#if ENABLE_THREADS
-+    if (pthread_mutex_init(&font->mutex, NULL) != 0)
-+        return 1;
-+#endif
-+
-+    font->library = render_priv->library;
-+
-     int error = add_face(render_priv->fontselect, font, 0);
+-    font->desc.family = desc->family;
+-    font->desc.bold = desc->bold;
+-    font->desc.italic = desc->italic;
+-    font->desc.vertical = desc->vertical;
+-
+-    int error = add_face(render_priv->fontselect, font, 0);
 -    if (error == -1)
-+    if (error == -1) {
++    // A failed entry is still cached and must be safe to inspect and destroy.
++    *font = (ASS_Font) {
++        .desc = *desc,
++        .renderer = render_priv,
++        .library = render_priv->library,
++    };
++    if (add_face(render_priv->fontselect, font, 0) < 0)
          font->library = NULL;
-+#if ENABLE_THREADS
-+        pthread_mutex_destroy(&font->mutex);
-+#endif
-+    }
      return 1;
  }
+@@ -663,7 +678,7 @@ FT_Long ass_face_get_style_flags(FT_Face face)
+ void ass_font_get_asc_desc(ASS_Font *font, int face_index,
+                            int *asc, int *desc)
+ {
+-    FT_Face face = font->faces[face_index];
++    FT_Face face = font->faces[face_index].face;
+     int y_scale = face->size->metrics.y_scale;
+     *asc  = FT_MulFix(face->ascender, y_scale);
+     *desc = FT_MulFix(-face->descender, y_scale);
+@@ -702,6 +717,12 @@ static void ass_glyph_italicize(FT_Face face)
+     FT_Outline_Transform(&face->glyph->outline, &xfrm);
+ }
  
-@@ -704,6 +722,7 @@ static void ass_glyph_italicize(FT_Face face)
++static int lookup_glyph(FT_Face face, uint32_t symbol)
++{
++    uint32_t code = ass_font_index_magic(face, symbol);
++    return code ? FT_Get_Char_Index(face, code) : 0;
++}
++
+ /**
   * \brief Get glyph and face index
   * Finds a face that has the requested codepoint and returns both face
-  * and glyph index.
-+ * Must be called under lock.
-  */
+@@ -710,9 +731,8 @@ static void ass_glyph_italicize(FT_Face face)
  int ass_font_get_index(ASS_FontSelector *fontsel, ASS_Font *font,
                         uint32_t symbol, int *face_index, int *glyph_index)
-@@ -718,12 +737,15 @@ int ass_font_get_index(ASS_FontSelector *fontsel, ASS_Font *font,
+ {
+-    int index = 0;
+-    int i;
+-    FT_Face face = 0;
++    int index;
++    FT_Face face;
+ 
+     *glyph_index = 0;
+ 
+@@ -720,55 +740,59 @@ int ass_font_get_index(ASS_FontSelector *fontsel, ASS_Font *font,
          *face_index = 0;
          return 0;
      }
 -    if (font->n_faces == 0) {
 +
-+    AtomicInt n_faces = atomic_load_explicit(&font->n_faces, memory_order_acquire);
++    int n_faces = font->n_faces;
 +
 +    if (n_faces == 0) {
          *face_index = 0;
@@ -1053,45 +1114,117 @@ index 0b3070a5c6bd78350c148685cc9f44cced3bfede..89255ed62588ede3d5230dbc72000d9b
      }
  
 -    for (i = 0; i < font->n_faces && index == 0; ++i) {
-+    for (i = 0; i < n_faces && index == 0; ++i) {
-         face = font->faces[i];
-         index = ass_font_index_magic(face, symbol);
-         if (index)
-@@ -818,13 +840,27 @@ bool ass_font_get_glyph(ASS_Font *font, int face_index, int index,
+-        face = font->faces[i];
+-        index = ass_font_index_magic(face, symbol);
+-        if (index)
+-            index = FT_Get_Char_Index(face, index);
+-        if (index)
+-            *face_index = i;
+-    }
++    // Loaded fallback order depends on which events the worker rendered.
++    // Always try the primary face, then the selector's choice for this symbol.
++    face = font->faces[0].face;
++    *face_index = 0;
++    index = lookup_glyph(face, symbol);
+ 
+-    if (index == 0) {
+-        int face_idx;
+-        ass_msg(font->library, MSGL_INFO,
+-                "Glyph 0x%X not found, selecting one more "
+-                "font for (%.*s, %d, %d)", symbol, (int) font->desc.family.len, font->desc.family.str,
+-                font->desc.bold, font->desc.italic);
+-        face_idx = *face_index = add_face(fontsel, font, symbol);
++    if (!index) {
++        unsigned slot = symbol % ASS_FALLBACK_SLOTS;
++        int face_idx = font->fallback_symbols[slot] == symbol ?
++                       font->fallback_faces[slot] : add_face(fontsel, font, symbol);
+         if (face_idx >= 0) {
+-            face = font->faces[face_idx];
+-            index = ass_font_index_magic(face, symbol);
+-            if (index)
+-                index = FT_Get_Char_Index(face, index);
++            face = font->faces[face_idx].face;
++            index = lookup_glyph(face, symbol);
+             if (index == 0 && face->num_charmaps > 0) {
+                 int i;
+                 ass_msg(font->library, MSGL_WARN,
+                     "Glyph 0x%X not found, broken font? Trying all charmaps", symbol);
+                 for (i = 0; i < face->num_charmaps; i++) {
+                     FT_Set_Charmap(face, face->charmaps[i]);
+-                    index = ass_font_index_magic(face, symbol);
+-                    if (index)
+-                        index = FT_Get_Char_Index(face, index);
++                    index = lookup_glyph(face, symbol);
+                     if (index) break;
+                 }
+             }
+-            if (index == 0) {
+-                ass_msg(font->library, MSGL_ERR,
+-                        "Glyph 0x%X not found in font for (%.*s, %d, %d)",
+-                        symbol, (int) font->desc.family.len, font->desc.family.str, font->desc.bold,
+-                        font->desc.italic);
++            if (index) {
++                font->fallback_symbols[slot] = symbol;
++                font->fallback_faces[slot] = face_idx;
++                *face_index = face_idx;
+             }
+         }
++
++        // If selection or allocation failed, retain coverage
++        // from already open faces before falling back to the missing glyph.
++        for (int i = 1; !index && i < n_faces; i++) {
++            face = font->faces[i].face;
++            index = lookup_glyph(face, symbol);
++            if (index)
++                *face_index = i;
++        }
+     }
+ 
+-    // FIXME: make sure we have a valid face_index. this is a HACK.
+-    *face_index  = FFMAX(*face_index, 0);
++    if (!index)
++        ass_msg(font->library, MSGL_ERR,
++                "Glyph 0x%X not found in font for (%.*s, %d, %d)",
++                symbol, (int) font->desc.family.len, font->desc.family.str,
++                font->desc.bold, font->desc.italic);
+     *glyph_index = index;
+ 
+     return 1;
+@@ -797,7 +821,7 @@ bool ass_font_get_glyph(ASS_Font *font, int face_index, int index,
+         break;
+     }
+ 
+-    FT_Face face = font->faces[face_index];
++    FT_Face face = font->faces[face_index].face;
+     FT_Error error = FT_Load_Glyph(face, index, flags);
+     if (error) {
+         ass_msg(font->library, MSGL_WARN, "Error loading glyph, index %d",
+@@ -819,14 +843,13 @@ bool ass_font_get_glyph(ASS_Font *font, int face_index, int index,
+  **/
  void ass_font_clear(ASS_Font *font)
  {
-     int i;
+-    int i;
 -    for (i = 0; i < font->n_faces; ++i) {
-+    AtomicInt n_faces = atomic_load_explicit(&font->n_faces, memory_order_relaxed);
-+    for (i = 0; i < n_faces; ++i) {
-         if (font->faces[i])
-             FT_Done_Face(font->faces[i]);
-         if (font->hb_fonts[i])
-             hb_font_destroy(font->hb_fonts[i]);
+-        if (font->faces[i])
+-            FT_Done_Face(font->faces[i]);
+-        if (font->hb_fonts[i])
+-            hb_font_destroy(font->hb_fonts[i]);
++    pthread_mutex_lock(&font->renderer->face_mutex);
++    for (int i = 0; i < font->n_faces; ++i) {
++        hb_font_destroy(font->faces[i].hb_font);
++        FT_Done_Face(font->faces[i].face);
      }
 -    free((char *) font->desc.family.str);
-+
-+#if ENABLE_THREADS
-+    pthread_mutex_destroy(&font->mutex);
-+#endif
-+}
-+
-+void ass_font_lock(ASS_Font *font)
-+{
-+    pthread_mutex_lock(&font->mutex);
-+}
-+
-+void ass_font_unlock(ASS_Font *font)
-+{
-+    pthread_mutex_unlock(&font->mutex);
++    pthread_mutex_unlock(&font->renderer->face_mutex);
++    free(font->faces);
  }
  
  /**
 diff --git a/libass/ass_font.h b/libass/ass_font.h
-index 23882498787d3d263a292e9f3db196af17796a92..6fc0ae8a2ab58aec58e63317e1ca5bbb2d134848 100644
+index 98c108a..6bf1f9e 100644
 --- a/libass/ass_font.h
 +++ b/libass/ass_font.h
-@@ -31,6 +31,7 @@ typedef struct ass_font ASS_Font;
+@@ -31,10 +31,11 @@ typedef struct ass_font ASS_Font;
  #include "ass_cache.h"
  #include "ass_outline.h"
  #include "ass_arabic_charmap.h"
@@ -1099,16 +1232,30 @@ index 23882498787d3d263a292e9f3db196af17796a92..6fc0ae8a2ab58aec58e63317e1ca5bbb
  
  #define VERTICAL_LOWER_BOUND 0x02f1
  
-@@ -46,11 +47,15 @@ struct ass_font {
-     int faces_uid[ASS_FONT_MAX_FACES];
-     FT_Face faces[ASS_FONT_MAX_FACES];
-     struct hb_font_t *hb_fonts[ASS_FONT_MAX_FACES];
+-#define ASS_FONT_MAX_FACES 10
++#define ASS_FALLBACK_SLOTS 64
+ #define DECO_UNDERLINE     1
+ #define DECO_STRIKETHROUGH 2
+ #define DECO_ROTATE        4
+@@ -42,15 +43,20 @@ typedef struct ass_font ASS_Font;
+ struct ass_font {
+     ASS_FontDesc desc;
+     ASS_Library *library;
+-    FT_Library ftlibrary;
+-    int faces_uid[ASS_FONT_MAX_FACES];
+-    FT_Face faces[ASS_FONT_MAX_FACES];
+-    struct hb_font_t *hb_fonts[ASS_FONT_MAX_FACES];
 -    int n_faces;
-+    _Atomic AtomicInt n_faces;
-+
-+#if ENABLE_THREADS
-+    pthread_mutex_t mutex;
-+#endif
++    ASS_Renderer *renderer;
++    struct {
++        int uid;
++        FT_Face face;
++        struct hb_font_t *hb_font;
++    } *faces;
++    int n_faces, face_capacity;
++    // Direct-mapped fallback choices, local to this font slot.
++    uint32_t fallback_symbols[ASS_FALLBACK_SLOTS];
++    int fallback_faces[ASS_FALLBACK_SLOTS];
  };
  
  void ass_charmap_magic(ASS_Library *library, FT_Face face);
@@ -1117,83 +1264,20 @@ index 23882498787d3d263a292e9f3db196af17796a92..6fc0ae8a2ab58aec58e63317e1ca5bbb
  void ass_face_set_size(FT_Face face, double size);
  int ass_face_get_weight(FT_Face face);
  FT_Long ass_face_get_style_flags(FT_Face face);
-@@ -64,6 +69,9 @@ bool ass_font_get_glyph(ASS_Font *font, int face_index, int index,
-                         ASS_Hinting hinting);
- void ass_font_clear(ASS_Font *font);
- 
-+void ass_font_lock(ASS_Font *font);
-+void ass_font_unlock(ASS_Font *font);
-+
- bool ass_get_glyph_outline(ASS_Outline *outline, int32_t *advance,
-                            FT_Face face, unsigned flags);
- 
 diff --git a/libass/ass_fontselect.c b/libass/ass_fontselect.c
-index 23038765261be28f07edca909c8379ae61bc4c2e..57f6c495695c0333a06cfc46d8be249462e1f75a 100644
+index d2b1658..f26c8c9 100644
 --- a/libass/ass_fontselect.c
 +++ b/libass/ass_fontselect.c
-@@ -101,6 +101,10 @@ struct font_selector {
- 
-     ASS_FontProvider *default_provider;
-     ASS_FontProvider *embedded_provider;
-+
-+#if ENABLE_THREADS
-+    pthread_mutex_t mutex;
-+#endif
- };
- 
- struct font_provider {
-@@ -1114,6 +1118,11 @@ ass_fontselect_init(ASS_Library *library, FT_Library ftlibrary, size_t *num_emfo
- 
-     }
- 
-+#if ENABLE_THREADS
-+    if (pthread_mutex_init(&priv->mutex, NULL) != 0)
-+        goto fail;
-+#endif
-+
-     return priv;
- 
- fail:
-@@ -1169,9 +1178,23 @@ void ass_fontselect_free(ASS_FontSelector *priv)
-     free(priv->path_default);
-     free(priv->family_default);
- 
-+#if ENABLE_THREADS
-+    pthread_mutex_destroy(&priv->mutex);
-+#endif
-+
-     free(priv);
- }
- 
-+void ass_fontselect_lock(ASS_FontSelector *priv)
-+{
-+    pthread_mutex_lock(&priv->mutex);
-+}
-+
-+void ass_fontselect_unlock(ASS_FontSelector *priv)
-+{
-+    pthread_mutex_unlock(&priv->mutex);
-+}
-+
- void ass_map_font(const ASS_FontMapping *map, int len, const char *name,
-                   ASS_FontProviderMetaData *meta)
- {
-diff --git a/libass/ass_fontselect.h b/libass/ass_fontselect.h
-index 9cd8cfe496bdc5f22dfa0b70a84111a744e32a62..ae354d067ab8121e32e6fe56c055801c83821844 100644
---- a/libass/ass_fontselect.h
-+++ b/libass/ass_fontselect.h
-@@ -253,6 +253,9 @@ char *ass_font_select(ASS_FontSelector *priv,
-                       int *uid, ASS_FontStream *data, uint32_t code);
- void ass_fontselect_free(ASS_FontSelector *priv);
- 
-+void ass_fontselect_lock(ASS_FontSelector *priv);
-+void ass_fontselect_unlock(ASS_FontSelector *priv);
-+
- // Font provider functions
- ASS_FontProvider *ass_font_provider_new(ASS_FontSelector *selector,
-         ASS_FontProviderFuncs *funcs, void *data);
+@@ -927,6 +927,7 @@ char *ass_font_select(ASS_FontSelector *priv,
+     if (!res && priv->path_default) {
+         res = priv->path_default;
+         *index = priv->index_default;
++        *uid = 0; // Provider face IDs start at 1.
+         ass_msg(priv->library, MSGL_WARN, "fontselect: Using default font: "
+                 "(%s, %d, %d) -> %s, %d, %s", family, bold, italic,
+                 priv->path_default, *index,
 diff --git a/libass/ass_library.c b/libass/ass_library.c
-index a27aadaafd2f19bf1c073a68f7760d3c65840178..d4b61a852d9dfe9950c4234ce8773d9db4c7832f 100644
+index a27aada..d4b61a8 100644
 --- a/libass/ass_library.c
 +++ b/libass/ass_library.c
 @@ -45,8 +45,16 @@ static void ass_msg_handler(int level, const char *fmt, va_list va, void *data)
@@ -1236,7 +1320,7 @@ index a27aadaafd2f19bf1c073a68f7760d3c65840178..d4b61a852d9dfe9950c4234ce8773d9d
  }
  
 diff --git a/libass/ass_library.h b/libass/ass_library.h
-index 0a97960779cf5d2dc9022183a2f9104a60135673..9bcc6710e8bfb24bd075d8cbd6d82b483eb2ab4a 100644
+index 0a97960..9bcc671 100644
 --- a/libass/ass_library.h
 +++ b/libass/ass_library.h
 @@ -22,6 +22,7 @@
@@ -1260,10 +1344,10 @@ index 0a97960779cf5d2dc9022183a2f9104a60135673..9bcc6710e8bfb24bd075d8cbd6d82b48
  
  char *ass_load_file(struct ass_library *library, const char *fname, FileNameSource hint, size_t *bufsize);
 diff --git a/libass/ass_parse.c b/libass/ass_parse.c
-index 99833c52693496f1f72731103c186d6dca750aa8..b74c6b80d8a740b524491fff5045e14b0d6ff144 100644
+index 86964ce..9597076 100644
 --- a/libass/ass_parse.c
 +++ b/libass/ass_parse.c
-@@ -111,7 +111,7 @@ void ass_update_font(RenderContext *state)
+@@ -112,7 +112,7 @@ void ass_update_font(RenderContext *state)
          val = 0;                // normal
      desc.italic = val;
  
@@ -1271,9 +1355,9 @@ index 99833c52693496f1f72731103c186d6dca750aa8..b74c6b80d8a740b524491fff5045e14b
 +    state->font = ass_font_new(state, &desc);
  }
  
- /**
+ static double calc_anim(double new, double old, double pwr)
 diff --git a/libass/ass_render.c b/libass/ass_render.c
-index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82657b421e 100644
+index 2893d28..11a94b7 100644
 --- a/libass/ass_render.c
 +++ b/libass/ass_render.c
 @@ -28,6 +28,11 @@
@@ -1288,7 +1372,13 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  #include "ass.h"
  #include "ass_outline.h"
  #include "ass_offscreen.h"
-@@ -83,7 +88,11 @@ static bool render_context_init(RenderContext *state, ASS_Renderer *priv)
+@@ -82,12 +87,17 @@ static void text_info_done(TextInfo* text_info)
+ static bool render_context_init(RenderContext *state, ASS_Renderer *priv)
+ {
+     state->renderer = priv;
++    state->font_slot = 0;
+     state->scratch_buffer = (ASS_ScratchBuffer) {0};
+ 
      if (!text_info_init(&state->text_info))
          return false;
  
@@ -1301,16 +1391,36 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
          return false;
  
      return ass_rasterizer_init(&priv->engine, &state->rasterizer, RASTERIZER_PRECISION);
-@@ -146,9 +155,15 @@ ASS_Renderer *ass_renderer_init(ASS_Library *library)
+@@ -131,7 +141,22 @@ ASS_Renderer *ass_renderer_init(ASS_Library *library)
+     }
+ 
+     priv->library = library;
++#if ENABLE_THREADS
++    if (pthread_mutex_init(&priv->face_mutex, NULL) != 0) {
++        FT_Done_FreeType(ft);
++        free(priv);
++        return NULL;
++    }
++#endif
+     priv->ftlibrary = ft;
++    if (!ass_cache_client_set_init(&priv->cache.client_set)) {
++#if ENABLE_THREADS
++        pthread_mutex_destroy(&priv->face_mutex);
++#endif
++        FT_Done_FreeType(ft);
++        free(priv);
++        return NULL;
++    }
+     // images_root and related stuff is zero-filled in calloc
+ 
+     unsigned flags = ASS_CPU_FLAG_ALL;
+@@ -151,9 +176,12 @@ ASS_Renderer *ass_renderer_init(ASS_Library *library)
          !priv->cache.face_size_metrics_cache || !priv->cache.metrics_cache)
          goto fail;
  
 -    priv->cache.glyph_max = GLYPH_CACHE_MAX;
 -    priv->cache.bitmap_max_size = BITMAP_CACHE_MAX_SIZE;
 -    priv->cache.composite_max_size = COMPOSITE_CACHE_MAX_SIZE;
-+    if (!ass_cache_client_set_init(&priv->cache.client_set))
-+        goto fail;
-+
 +    const char *glyph_str = getenv("LIBASS_GLYPH_CACHE_MAX");
 +    const char *bitmap_str = getenv("LIBASS_BITMAP_CACHE_MAX");
 +    int glyph_size = glyph_str ? atoi(glyph_str) : 0;
@@ -1320,7 +1430,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  
      if (!render_context_init(&priv->state, priv))
          goto fail;
-@@ -161,6 +176,35 @@ ASS_Renderer *ass_renderer_init(ASS_Library *library)
+@@ -166,6 +194,35 @@ ASS_Renderer *ass_renderer_init(ASS_Library *library)
      ass_shaper_info(library);
      priv->settings.shaper = ASS_SHAPING_COMPLEX;
  
@@ -1356,7 +1466,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      ass_msg(library, MSGL_V, "Initialized");
  
      return priv;
-@@ -172,20 +216,54 @@ fail:
+@@ -177,11 +234,47 @@ fail:
      return NULL;
  }
  
@@ -1372,10 +1482,15 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
 +        for (unsigned i = 0; i < render_priv->n_threads; i++)
 +            pthread_join(render_priv->threads[i], NULL);
 +
++        // Drain pending promotions before retiring the worker clients.
++        ass_cache_promote(&render_priv->cache.client_set);
++        ass_cache_client_set_clear(&render_priv->cache.client_set,
++                                   render_priv->state.cache_client);
 +        free(render_priv->threads);
 +
 +        render_priv->threads = NULL;
 +        render_priv->n_threads = 0;
++        render_priv->started_threads = 0;
 +    }
 +}
 +#endif
@@ -1399,11 +1514,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      ass_frame_unref(render_priv->images_root);
      ass_frame_unref(render_priv->prev_images_root);
  
-+    render_context_done(&render_priv->state);
-+
-     ass_cache_done(render_priv->cache.composite_cache);
-     ass_cache_done(render_priv->cache.bitmap_cache);
-     ass_cache_done(render_priv->cache.outline_cache);
+@@ -193,9 +286,13 @@ void ass_renderer_done(ASS_Renderer *render_priv)
      ass_cache_done(render_priv->cache.face_size_metrics_cache);
      ass_cache_done(render_priv->cache.metrics_cache);
      ass_cache_done(render_priv->cache.font_cache);
@@ -1411,16 +1522,13 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  
      if (render_priv->fontselect)
          ass_fontselect_free(render_priv->fontselect);
-@@ -193,8 +271,6 @@ void ass_renderer_done(ASS_Renderer *render_priv)
++#if ENABLE_THREADS
++    pthread_mutex_destroy(&render_priv->face_mutex);
++#endif
+     if (render_priv->ftlibrary)
          FT_Done_FreeType(render_priv->ftlibrary);
      free(render_priv->eimg);
- 
--    render_context_done(&render_priv->state);
--
-     free(render_priv->settings.default_font);
-     free(render_priv->settings.default_family);
- 
-@@ -944,12 +1020,12 @@ static void blend_vector_clip(RenderContext *state, ASS_Image *head)
+@@ -945,12 +1042,12 @@ static void blend_vector_clip(RenderContext *state, ASS_Image *head)
  
      ASS_Vector pos;
      BitmapHashKey key;
@@ -1435,7 +1543,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      if (!clip_bm)
          return;
  
-@@ -1408,7 +1484,7 @@ get_outline_glyph(RenderContext *state, GlyphInfo *info)
+@@ -1409,7 +1506,7 @@ get_outline_glyph(RenderContext *state, GlyphInfo *info)
      if (info->drawing_text.str) {
          key.type = OUTLINE_DRAWING;
          key.u.drawing.text = info->drawing_text;
@@ -1444,7 +1552,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
          if (!val || !val->valid)
              return;
  
-@@ -1431,7 +1507,7 @@ get_outline_glyph(RenderContext *state, GlyphInfo *info)
+@@ -1432,7 +1529,7 @@ get_outline_glyph(RenderContext *state, GlyphInfo *info)
          k->italic = info->italic;
          k->flags = info->flags;
  
@@ -1453,32 +1561,18 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
          if (!val || !val->valid)
              return;
  
-@@ -1469,16 +1545,22 @@ size_t ass_outline_construct(void *key, void *value, void *priv)
+@@ -1470,8 +1567,8 @@ size_t ass_outline_construct(void *key, void *value, void *priv)
      case OUTLINE_GLYPH:
          {
              GlyphHashKey *k = &outline_key->u.glyph;
-+            ass_font_lock(k->font);
-             ass_face_set_size(k->font->faces[k->face_index], k->size);
-             if (!ass_font_get_glyph(k->font, k->face_index, k->glyph_index,
--                                    render_priv->settings.hinting))
-+                                    render_priv->settings.hinting)) {
-+                ass_font_unlock(k->font);
-                 return 1;
-+            }
-             if (!ass_get_glyph_outline(&v->outline[0], &v->advance,
-                                        k->font->faces[k->face_index],
--                                       k->flags))
-+                                       k->flags)) {
-+                ass_font_unlock(k->font);
-                 return 1;
-+            }
-             ass_font_get_asc_desc(k->font, k->face_index,
-                                   &v->asc, &v->desc);
-+            ass_font_unlock(k->font);
-             break;
-         }
-     case OUTLINE_DRAWING:
-@@ -1631,7 +1713,8 @@ static Bitmap *get_cached_bitmap(RenderContext *state, BitmapHashKey *key,
+-            FT_Face face = k->font->faces[k->face_index];
+-            FT_Face primary_face = k->font->faces[0];
++            FT_Face face = k->font->faces[k->face_index].face;
++            FT_Face primary_face = k->font->faces[0].face;
+             // Keep underlines and strikethroughs continuous across fallback glyphs.
+             if (face != primary_face && (k->flags & (DECO_UNDERLINE | DECO_STRIKETHROUGH)))
+                 ass_face_set_size(primary_face, k->size);
+@@ -1636,7 +1733,8 @@ static Bitmap *get_cached_bitmap(RenderContext *state, BitmapHashKey *key,
                                   const ASS_Rect *bounds)
  {
      if (!bounds)
@@ -1488,7 +1582,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  
      int64_t width = (int64_t) bounds->x_max - bounds->x_min;
      int64_t height = (int64_t) bounds->y_max - bounds->y_min;
-@@ -1648,13 +1731,13 @@ static Bitmap *get_cached_bitmap(RenderContext *state, BitmapHashKey *key,
+@@ -1653,13 +1751,13 @@ static Bitmap *get_cached_bitmap(RenderContext *state, BitmapHashKey *key,
          return NULL;
  
      Cache *cache = state->renderer->cache.bitmap_cache;
@@ -1504,7 +1598,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  }
  
  /**
-@@ -1839,7 +1922,7 @@ get_bitmap_glyph(RenderContext *state, GlyphInfo *info,
+@@ -1844,7 +1942,7 @@ get_bitmap_glyph(RenderContext *state, GlyphInfo *info,
          }
      }
  
@@ -1513,16 +1607,16 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      if (!key.outline || !key.outline->valid ||
              !quantize_transform(m, pos_o, offset, false, NULL, &key))
          return;
-@@ -2948,7 +3031,7 @@ static void render_and_combine_glyphs(RenderContext *state,
-         key.filter = info->filter;
-         key.bitmap_count = info->bitmap_count;
-         key.bitmaps = info->bitmaps;
--        CompositeHashValue *val = ass_cache_get(render_priv->cache.composite_cache, &key, render_priv);
-+        CompositeHashValue *val = ass_cache_get(render_priv->cache.composite_cache, state->cache_client, &key, render_priv);
+@@ -2946,7 +3044,7 @@ static void render_and_combine_glyphs(RenderContext *state,
+             key.bitmaps[j].pos_o.y -= info->y;
+         }
+ 
+-        CompositeHashValue *val = ass_cache_get(render_priv->cache.composite_cache, &key, state);
++        CompositeHashValue *val = ass_cache_get(render_priv->cache.composite_cache, state->cache_client, &key, state);
          if (!val)
              continue;
  
-@@ -3144,6 +3227,21 @@ static void add_background(RenderContext *state, EventImages *event_images)
+@@ -3145,6 +3243,21 @@ static void add_background(RenderContext *state, EventImages *event_images)
      }
  }
  
@@ -1544,7 +1638,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  /**
   * \brief Main ass rendering function, glues everything together
   * \param event event to render
-@@ -3151,9 +3249,10 @@ static void add_background(RenderContext *state, EventImages *event_images)
+@@ -3152,9 +3265,10 @@ static void add_background(RenderContext *state, EventImages *event_images)
   * Process event, appending resulting ASS_Image's to images_root.
   */
  static bool
@@ -1557,7 +1651,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      ASS_Renderer *render_priv = state->renderer;
      if (event->Style >= render_priv->track->n_styles) {
          ass_msg(render_priv->library, MSGL_WARN, "No style found");
-@@ -3164,6 +3263,8 @@ ass_render_event(RenderContext *state, ASS_Event *event,
+@@ -3165,6 +3279,8 @@ ass_render_event(RenderContext *state, ASS_Event *event,
          return false;
      }
  
@@ -1566,7 +1660,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      free_render_context(state);
      init_render_context(state, event);
  
-@@ -3350,7 +3451,6 @@ ass_render_event(RenderContext *state, ASS_Event *event,
+@@ -3351,7 +3467,6 @@ ass_render_event(RenderContext *state, ASS_Event *event,
  
      render_and_combine_glyphs(state, device_x, device_y);
  
@@ -1574,7 +1668,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      // VSFilter does *not* shift lines with a border > margin to be within the
      // frame, so negative values for top and left may occur
      event_images->top = device_y - text_info->lines[0].asc - text_info->border_top;
-@@ -3363,7 +3463,6 @@ ass_render_event(RenderContext *state, ASS_Event *event,
+@@ -3364,7 +3479,6 @@ ass_render_event(RenderContext *state, ASS_Event *event,
          + 2 * text_info->border_x + 0.5;
      event_images->detect_collisions = state->detect_collisions;
      event_images->shift_direction = (valign == VALIGN_SUB) ? -1 : 1;
@@ -1582,10 +1676,20 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      event_images->imgs = render_text(state);
  
      if (state->border_style == 4)
-@@ -3375,6 +3474,69 @@ ass_render_event(RenderContext *state, ASS_Event *event,
+@@ -3376,6 +3490,81 @@ ass_render_event(RenderContext *state, ASS_Event *event,
      return true;
  }
  
++static void trim_scratch_buffer(RenderContext *state)
++{
++    // Avoid keeping oversized scratch buffers around forever
++    ASS_ScratchBuffer *scratch = &state->scratch_buffer;
++    if (scratch->capacity > SCRATCH_BUFFER_MAX_SIZE) {
++        ass_aligned_free(scratch->buffer);
++        *scratch = (ASS_ScratchBuffer) {0};
++    }
++}
++
 +#if ENABLE_THREADS
 +static void *run_thread(void *ptr)
 +{
@@ -1602,10 +1706,11 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
 +    if (!success) {
 +        ass_msg(priv->library, MSGL_WARN, "Thread setup failed; disabling");
 +        priv->thread_start_failed = 1;
++        pthread_cond_broadcast(&priv->main_cond);
 +        goto fail;
 +    }
 +
-+    priv->started_threads++;
++    state.font_slot = ++priv->started_threads;
 +
 +    pthread_cond_broadcast(&priv->main_cond);
 +
@@ -1632,6 +1737,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
 +                break;
 +        }
 +
++        trim_scratch_buffer(&state);
 +        pthread_mutex_lock(&priv->mutex);
 +
 +        priv->active_threads--;
@@ -1652,7 +1758,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  /**
   * \brief Check cache limits and reset cache if they are exceeded
   */
-@@ -3385,21 +3547,6 @@ static void check_cache_limits(ASS_Renderer *priv, CacheStore *cache)
+@@ -3386,21 +3575,6 @@ static void check_cache_limits(ASS_Renderer *priv, CacheStore *cache)
      ass_cache_cut(cache->outline_cache, cache->glyph_max);
  }
  
@@ -1674,7 +1780,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
  /**
   * \brief Start a new frame
   */
-@@ -3431,8 +3578,6 @@ ass_start_frame(ASS_Renderer *render_priv, ASS_Track *track,
+@@ -3435,8 +3609,6 @@ ass_start_frame(ASS_Renderer *render_priv, ASS_Track *track,
              render_priv->fontselect, render_priv->num_emfonts);
      }
  
@@ -1683,7 +1789,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      // PAR correction
      double par = render_priv->settings.par;
      bool lr_track = track->LayoutResX > 0 && track->LayoutResY > 0;
-@@ -3452,6 +3597,7 @@ ass_start_frame(ASS_Renderer *render_priv, ASS_Track *track,
+@@ -3456,6 +3628,7 @@ ass_start_frame(ASS_Renderer *render_priv, ASS_Track *track,
      render_priv->prev_images_root = render_priv->images_root;
      render_priv->images_root = NULL;
  
@@ -1691,7 +1797,7 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      check_cache_limits(render_priv, &render_priv->cache);
  
      return true;
-@@ -3461,6 +3607,12 @@ static int cmp_event_layer(const void *p1, const void *p2)
+@@ -3465,6 +3638,12 @@ static int cmp_event_layer(const void *p1, const void *p2)
  {
      ASS_Event *e1 = ((EventImages *) p1)->event;
      ASS_Event *e2 = ((EventImages *) p2)->event;
@@ -1704,26 +1810,27 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
      if (e1->Layer < e2->Layer)
          return -1;
      if (e1->Layer > e2->Layer)
-@@ -3699,6 +3851,43 @@ static int ass_detect_change(ASS_Renderer *priv)
+@@ -3703,6 +3882,47 @@ static int ass_detect_change(ASS_Renderer *priv)
      return diff;
  }
  
 +#if ENABLE_THREADS
-+static bool start_threads(ASS_Renderer *priv)
++static void start_threads(ASS_Renderer *priv)
 +{
 +    if (priv->n_threads == priv->settings.threads || priv->thread_start_failed)
-+        return true;
++        return;
 +
 +    join_threads(priv);
 +
 +    priv->shutting_down = 0;
 +
 +    if (priv->settings.threads <= 1)
-+        return true;
++        return;
 +
 +    if (!(priv->threads = calloc(priv->settings.threads, sizeof(pthread_t)))) {
-+        ass_msg(priv->library, MSGL_ERR, "Allocation failure");
-+        return false;
++        ass_msg(priv->library, MSGL_WARN, "Worker allocation failed; disabling threading");
++        priv->thread_start_failed = 1;
++        return;
 +    }
 +
 +    for (priv->n_threads = 0; priv->n_threads < priv->settings.threads; priv->n_threads++) {
@@ -1732,25 +1839,28 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
 +            ass_msg(priv->library, MSGL_WARN, "Thread startup failure");
 +            priv->thread_start_failed = 1;
 +            pthread_mutex_unlock(&priv->mutex);
-+            return true;
++            break;
 +        }
 +    }
 +
 +    pthread_mutex_lock(&priv->mutex);
 +    while (priv->started_threads < priv->n_threads && !priv->thread_start_failed)
 +        pthread_cond_wait(&priv->main_cond, &priv->mutex);
++    bool failed = priv->thread_start_failed;
 +    pthread_mutex_unlock(&priv->mutex);
 +
-+    return true;
++    // Finish partial startup before the renderer falls back to serial work.
++    if (failed)
++        join_threads(priv);
 +}
 +#endif
 +
  /**
   * \brief free a single image.
   * \param img image as returned by ass_render_frame().
-@@ -3749,8 +3938,37 @@ ASS_Image *ass_render_frame(ASS_Renderer *priv, ASS_Track *track,
-                     realloc(priv->eimg,
-                             priv->eimg_size * sizeof(EventImages));
+@@ -3755,8 +3975,40 @@ ASS_Image *ass_render_frame(ASS_Renderer *priv, ASS_Track *track,
+                     break;
+                 priv->eimg_size = eimg_size;
              }
 -            if (ass_render_event(&priv->state, event, priv->eimg + cnt))
 -                cnt++;
@@ -1761,8 +1871,11 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
 +    }
 +
 +#if ENABLE_THREADS
-+    if (!start_threads(priv))
-+        return NULL;
++    unsigned previous_threads = priv->n_threads;
++    start_threads(priv);
++    // Compare actual pool sizes so failed restarts also retire worker slots.
++    if (priv->n_threads < previous_threads)
++        ass_reset_font_caches(priv);
 +
 +    if (priv->n_threads > 0 && !priv->thread_start_failed && cnt > 1) {
 +        pthread_mutex_lock(&priv->mutex);
@@ -1788,8 +1901,22 @@ index a43e735d57e8d73c17733c7386238ef01b752838..7d20e8ffe3f856babce27a5d3c1b5a82
          }
      }
  
+@@ -3805,12 +4057,7 @@ ASS_Image *ass_render_frame(ASS_Renderer *priv, ASS_Track *track,
+     if (track->parser_priv->prune_delay >= 0)
+         ass_prune_events(track, now - track->parser_priv->prune_delay);
+ 
+-    // Avoid keeping oversized scratch buffers around forever
+-    ASS_ScratchBuffer *scratch = &priv->state.scratch_buffer;
+-    if (scratch->capacity > SCRATCH_BUFFER_MAX_SIZE) {
+-        ass_aligned_free(scratch->buffer);
+-        *scratch = (ASS_ScratchBuffer) {0};
+-    }
++    trim_scratch_buffer(&priv->state);
+ 
+     return priv->images_root;
+ }
 diff --git a/libass/ass_render.h b/libass/ass_render.h
-index 8f85e8e274c293e43b48fd1955e9dd9b34d9851b..97a53e1384ffdfe3b530c9cf2102d37db34ff619 100644
+index 3e0695e..96400d7 100644
 --- a/libass/ass_render.h
 +++ b/libass/ass_render.h
 @@ -20,6 +20,8 @@
@@ -1809,7 +1936,7 @@ index 8f85e8e274c293e43b48fd1955e9dd9b34d9851b..97a53e1384ffdfe3b530c9cf2102d37d
  
  #define GLYPH_CACHE_MAX 10000
  #define MEGABYTE (1024 * 1024)
-@@ -77,6 +80,10 @@ typedef struct {
+@@ -78,6 +81,10 @@ typedef struct {
  
      char *default_font;
      char *default_family;
@@ -1820,15 +1947,17 @@ index 8f85e8e274c293e43b48fd1955e9dd9b34d9851b..97a53e1384ffdfe3b530c9cf2102d37d
  } ASS_Settings;
  
  // a rendered event
-@@ -211,6 +218,7 @@ struct render_context {
+@@ -213,6 +220,9 @@ struct render_context {
      TextInfo text_info;
      ASS_Shaper *shaper;
      RasterizerData rasterizer;
 +    CacheClient *cache_client;
++    // Slot 0 belongs to serial rendering. A worker slot is reused only after join.
++    unsigned font_slot;
  
      ASS_Event *event;
      ASS_Style *style;
-@@ -303,6 +311,7 @@ typedef struct {
+@@ -306,6 +316,7 @@ typedef struct {
      Cache *composite_cache;
      Cache *face_size_metrics_cache;
      Cache *metrics_cache;
@@ -1836,7 +1965,18 @@ index 8f85e8e274c293e43b48fd1955e9dd9b34d9851b..97a53e1384ffdfe3b530c9cf2102d37d
      size_t glyph_max;
      size_t bitmap_max_size;
      size_t composite_max_size;
-@@ -338,6 +347,21 @@ struct ass_renderer {
+@@ -314,6 +325,10 @@ typedef struct {
+ struct ass_renderer {
+     ASS_Library *library;
+     FT_Library ftlibrary;
++#if ENABLE_THREADS
++    // Fonts retained by shapers can outlive the selector that opened them.
++    pthread_mutex_t face_mutex;
++#endif
+     ASS_FontSelector *fontselect;
+     size_t num_emfonts;
+     ASS_Settings settings;
+@@ -341,6 +356,21 @@ struct ass_renderer {
      BitmapEngine engine;
  
      ASS_Style user_override_style;
@@ -1858,22 +1998,59 @@ index 8f85e8e274c293e43b48fd1955e9dd9b34d9851b..97a53e1384ffdfe3b530c9cf2102d37d
  };
  
  typedef struct render_priv {
+@@ -356,6 +386,7 @@ typedef struct {
+ } Rect;
+ 
+ void ass_reset_render_context(RenderContext *state, ASS_Style *style);
++void ass_reset_font_caches(ASS_Renderer *priv);
+ void ass_frame_ref(ASS_Image *img);
+ void ass_frame_unref(ASS_Image *img);
+ ASS_Vector ass_layout_res(ASS_Renderer *render_priv);
 diff --git a/libass/ass_render_api.c b/libass/ass_render_api.c
-index ee1620ad1d1e26d232e96de8182fb84a018e1041..59220841ce6b10052050015fe02be1057700cda5 100644
+index bd7e923..4810ccc 100644
 --- a/libass/ass_render_api.c
 +++ b/libass/ass_render_api.c
-@@ -31,6 +31,7 @@ static void ass_reconfigure(ASS_Renderer *priv)
+@@ -26,14 +26,20 @@
+ #include "ass_render.h"
+ #include "ass_utils.h"
+ 
++static void reset_image_caches(ASS_Renderer *priv)
++{
++    ass_cache_promote(&priv->cache.client_set); // Just in case
++    ass_cache_empty(priv->cache.composite_cache);
++    ass_cache_empty(priv->cache.bitmap_cache);
++    ass_cache_empty(priv->cache.outline_cache);
++}
++
+ static void ass_reconfigure(ASS_Renderer *priv)
+ {
      ASS_Settings *settings = &priv->settings;
  
      priv->render_id++;
-+    ass_cache_promote(&priv->cache.client_set); // Just in case
-     ass_cache_empty(priv->cache.composite_cache);
-     ass_cache_empty(priv->cache.bitmap_cache);
-     ass_cache_empty(priv->cache.outline_cache);
-@@ -64,6 +65,22 @@ void ass_set_frame_size(ASS_Renderer *priv, int w, int h)
+-    ass_cache_empty(priv->cache.composite_cache);
+-    ass_cache_empty(priv->cache.bitmap_cache);
+-    ass_cache_empty(priv->cache.outline_cache);
++    reset_image_caches(priv);
+ 
+     priv->width = settings->frame_width;
+     priv->height = settings->frame_height;
+@@ -69,6 +75,35 @@ void ass_set_frame_size(ASS_Renderer *priv, int w, int h)
      }
  }
  
++static void reset_font_entries(ASS_Renderer *priv)
++{
++    ass_cache_empty(priv->cache.metrics_cache);
++    ass_cache_empty(priv->cache.face_size_metrics_cache);
++    ass_cache_empty(priv->cache.font_cache);
++}
++
++void ass_reset_font_caches(ASS_Renderer *priv)
++{
++    reset_image_caches(priv);
++    reset_font_entries(priv);
++}
++
 +unsigned ass_set_threads(ASS_Renderer *priv, unsigned threads)
 +{
 +#if ENABLE_THREADS
@@ -1893,8 +2070,19 @@ index ee1620ad1d1e26d232e96de8182fb84a018e1041..59220841ce6b10052050015fe02be105
  void ass_set_storage_size(ASS_Renderer *priv, int w, int h)
  {
      if (w <= 0 || h <= 0 || w > FFMIN(INT_MAX, SIZE_MAX) / h)
+@@ -161,9 +196,7 @@ void ass_set_fonts(ASS_Renderer *priv, const char *default_font,
+         default_family ? strdup(default_family) : 0;
+ 
+     ass_reconfigure(priv);
+-
+-    ass_cache_empty(priv->cache.font_cache);
+-    ass_cache_empty(priv->cache.metrics_cache);
++    reset_font_entries(priv);
+ 
+     if (priv->fontselect)
+         ass_fontselect_free(priv->fontselect);
 diff --git a/libass/ass_shaper.c b/libass/ass_shaper.c
-index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f3412a80f3e 100644
+index 59efe0a..91e1802 100644
 --- a/libass/ass_shaper.c
 +++ b/libass/ass_shaper.c
 @@ -65,6 +65,7 @@ struct ass_shaper {
@@ -1905,7 +2093,7 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
  
      hb_font_funcs_t *font_funcs;
      hb_buffer_t *buf;
-@@ -78,7 +79,7 @@ struct ass_shaper {
+@@ -84,7 +85,7 @@ struct ass_shaper {
  };
  
  struct ass_shaper_metrics_data {
@@ -1914,7 +2102,7 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
      FaceSizeMetricsHashKey hash_key;
  };
  
-@@ -226,7 +227,7 @@ get_cached_metrics(struct ass_shaper_metrics_data *metrics,
+@@ -235,7 +236,7 @@ get_cached_metrics(struct ass_shaper_metrics_data *metrics,
          .size = metrics->hash_key.size,
          .glyph_index = glyph,
      };
@@ -1923,47 +2111,29 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
                                            rotate ? metrics : NULL);
      if (!val || val->width < 0)
          return NULL;
-@@ -239,12 +240,16 @@ size_t ass_face_size_metrics_construct(void *key, void *value, void *priv)
+@@ -248,7 +249,7 @@ size_t ass_face_size_metrics_construct(void *key, void *value, void *priv)
      FaceSizeMetricsHashKey *k = key;
      FT_Size_Metrics *v = value;
  
-+    ass_font_lock(k->font);
-+
-     FT_Face face = k->font->faces[k->face_index];
+-    FT_Face face = k->font->faces[k->face_index];
++    FT_Face face = k->font->faces[k->face_index].face;
  
      ass_face_set_size(face, k->size);
  
-     memcpy(v, &face->size->metrics, sizeof(FT_Size_Metrics));
- 
-+    ass_font_unlock(k->font);
-+
-     return 1;
- }
- 
-@@ -256,13 +261,15 @@ size_t ass_glyph_metrics_construct(void *key, void *value, void *priv)
+@@ -265,7 +266,7 @@ size_t ass_glyph_metrics_construct(void *key, void *value, void *priv)
      int load_flags = FT_LOAD_DEFAULT | FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH
          | FT_LOAD_IGNORE_TRANSFORM;
  
-+    ass_font_lock(k->font);
-+
-     FT_Face face = k->font->faces[k->face_index];
+-    FT_Face face = k->font->faces[k->face_index];
++    FT_Face face = k->font->faces[k->face_index].face;
  
      ass_face_set_size(face, k->size);
  
-     if (FT_Load_Glyph(face, k->glyph_index, load_flags)) {
-         v->width = -1;
--        return 1;
-+        goto fail;
-     }
+@@ -278,30 +279,40 @@ size_t ass_glyph_metrics_construct(void *key, void *value, void *priv)
  
-     memcpy(v, &face->glyph->metrics, sizeof(FT_Glyph_Metrics));
-@@ -270,31 +277,46 @@ size_t ass_glyph_metrics_construct(void *key, void *value, void *priv)
      if (priv)  // rotate
          v->horiAdvance = v->vertAdvance;
- 
-+fail:
-+    ass_font_unlock(k->font);
-+
+-
      return 1;
  }
  
@@ -1980,9 +2150,7 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
    FT_ULong len = 0;
 +  hb_blob_t *blob = NULL;
 +
-+  ass_font_lock(key->font);
-+
-+  FT_Face face = key->font->faces[key->face_index];
++  FT_Face face = key->font->faces[key->face_index].face;
  
    if (FT_Load_Sfnt_Table(face, tag, 0, NULL, &len) != FT_Err_Ok)
 -    return NULL;
@@ -1999,39 +2167,58 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
 +    goto fail;
    }
  
--  hb_blob_t *blob = hb_blob_create(buf, len, HB_MEMORY_MODE_WRITABLE, buf, free);
+   // HarfBuzz frees buf itself if the blob cannot be created
+-  return hb_blob_create(buf, len, HB_MEMORY_MODE_WRITABLE, buf, free);
 +  blob = hb_blob_create(buf, len, HB_MEMORY_MODE_WRITABLE, buf, free);
-   if (len > 0 && hb_blob_is_immutable(blob))
-       free(buf);
- 
++
 +fail:
-+  ass_font_unlock(key->font);
-   return blob;
++  return blob;
  }
  
-@@ -387,8 +409,14 @@ get_h_kerning(hb_font_t *font, void *font_data, hb_codepoint_t first,
-     FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index];
+ static hb_bool_t
+@@ -309,7 +320,7 @@ get_glyph_nominal(hb_font_t *font, void *font_data, hb_codepoint_t unicode,
+                   hb_codepoint_t *glyph, void *user_data)
+ {
+     struct ass_shaper_metrics_data *metrics_priv = font_data;
+-    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index];
++    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index].face;
+ 
+     *glyph = ass_font_index_magic(face, unicode);
+     if (*glyph)
+@@ -327,7 +338,7 @@ get_glyph_variation(hb_font_t *font, void *font_data, hb_codepoint_t unicode,
+                     hb_codepoint_t variation, hb_codepoint_t *glyph, void *user_data)
+ {
+     struct ass_shaper_metrics_data *metrics_priv = font_data;
+-    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index];
++    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index].face;
+ 
+     *glyph = ass_font_index_magic(face, unicode);
+     if (*glyph)
+@@ -390,11 +401,13 @@ get_h_kerning(hb_font_t *font, void *font_data, hb_codepoint_t first,
+                  hb_codepoint_t second, void *user_data)
+ {
+     struct ass_shaper_metrics_data *metrics_priv = font_data;
+-    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index];
++    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index].face;
      FT_Vector kern;
  
-+    ass_font_lock(metrics_priv->hash_key.font);
-+
 +    ass_face_set_size(face, metrics_priv->hash_key.size);
 +
      if (FT_Get_Kerning(face, first, second, FT_KERNING_DEFAULT, &kern))
 -        return 0;
 +        kern.x = 0;
-+
-+    ass_font_unlock(metrics_priv->hash_key.font);
  
      return kern.x;
  }
-@@ -425,25 +453,42 @@ get_contour_point(hb_font_t *font, void *font_data, hb_codepoint_t glyph,
-     FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index];
+@@ -428,37 +441,55 @@ get_contour_point(hb_font_t *font, void *font_data, hb_codepoint_t glyph,
+                      hb_position_t *y, void *user_data)
+ {
+     struct ass_shaper_metrics_data *metrics_priv = font_data;
+-    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index];
++    FT_Face face = metrics_priv->hash_key.font->faces[metrics_priv->hash_key.face_index].face;
      int load_flags = FT_LOAD_DEFAULT | FT_LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH
          | FT_LOAD_IGNORE_TRANSFORM;
 +    bool ret = false;
-+
-+    ass_font_lock(metrics_priv->hash_key.font);
 +
 +    ass_face_set_size(face, metrics_priv->hash_key.size);
  
@@ -2049,7 +2236,6 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
 +    ret = true;
 +
 +fail:
-+    ass_font_unlock(metrics_priv->hash_key.font);
 +    return ret;
  }
  
@@ -2057,32 +2243,53 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
  {
 -    FT_Face face = font->faces[index];
 -    hb_face_t *hb_face = hb_face_create_for_tables(get_reference_table, face, NULL);
+-    if (hb_face_is_immutable(hb_face))
 +    struct font_ref *key = malloc(sizeof(struct font_ref));
 +    if (!key)
-+        return false;
-+
+         return false;
+ 
 +    key->font = font;
 +    key->face_index = index;
 +
 +    // key will be freed by harfbuzz if hb_face_create_for_tables fails
 +    hb_face_t *hb_face = hb_face_create_for_tables(get_reference_table, key, free);
-     if (hb_face_is_immutable(hb_face))
-         return false;
- 
-+    FT_Face face = font->faces[index];
++    if (hb_face_is_immutable(hb_face)) {
++        hb_face_destroy(hb_face);
++        return false;
++    }
++
++    FT_Face face = font->faces[index].face;
      hb_face_set_index(hb_face, face->face_index);
      hb_face_set_upem(hb_face, face->units_per_EM);
  
-@@ -471,7 +516,7 @@ static hb_font_t *get_hb_font(ASS_Shaper *shaper, GlyphInfo *info)
-         .face_index = info->face_index,
-         .size = info->font_size,
-     };
+     hb_font_t *hb_font = hb_font_create(hb_face);
+     hb_face_destroy(hb_face);
+-    if (hb_font_is_immutable(hb_font))
++    if (hb_font_is_immutable(hb_font)) {
++        hb_font_destroy(hb_font);
+         return false;
++    }
+ 
+-    font->hb_fonts[index] = hb_font;
++    font->faces[index].hb_font = hb_font;
+ 
+     return true;
+ }
+@@ -482,11 +513,11 @@ static hb_font_t *get_hb_font(ASS_Shaper *shaper, GlyphInfo *info)
+         shaper->last_font_key.face_index == key.face_index)
+         return hb_font_reference(shaper->last_font);
+ 
 -    FT_Size_Metrics *m = ass_cache_get(shaper->face_size_metrics_cache, &key, NULL);
 +    FT_Size_Metrics *m = ass_cache_get(shaper->face_size_metrics_cache, shaper->cache_client, &key, NULL);
      if (!m)
          return NULL;
  
-@@ -485,7 +530,7 @@ static hb_font_t *get_hb_font(ASS_Shaper *shaper, GlyphInfo *info)
+-    hb_font_t *hb_font = hb_font_create_sub_font(font->hb_fonts[info->face_index]);
++    hb_font_t *hb_font = hb_font_create_sub_font(font->faces[info->face_index].hb_font);
+     if (hb_font_is_immutable(hb_font))
+         return NULL;
+ 
+@@ -496,12 +527,12 @@ static hb_font_t *get_hb_font(ASS_Shaper *shaper, GlyphInfo *info)
          hb_font_destroy(hb_font);
          return NULL;
      }
@@ -2091,7 +2298,30 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
      metrics->hash_key = key;
  
      hb_font_set_funcs(hb_font, shaper->font_funcs, metrics, free);
-@@ -1017,7 +1062,7 @@ bool ass_shaper_shape(ASS_Shaper *shaper, TextInfo *text_info)
+ 
+-    update_hb_size(hb_font, font->faces[info->face_index], m);
++    update_hb_size(hb_font, font->faces[info->face_index].face, m);
+ 
+     hb_shape_plan_destroy(shaper->last_plan);
+     shaper->last_plan = NULL;
+@@ -824,7 +855,7 @@ static void shape_fribidi(ASS_Shaper *shaper, GlyphInfo *glyphs, size_t len)
+         GlyphInfo *info = glyphs + i;
+         if (!info->font)
+             continue;
+-        FT_Face face = info->font->faces[info->face_index];
++        FT_Face face = info->font->faces[info->face_index].face;
+         info->symbol = shaper->event_text[i];
+         info->glyph_index = ass_font_index_magic(face, shaper->event_text[i]);
+         if (info->glyph_index)
+@@ -896,7 +927,6 @@ void ass_shaper_find_runs(ASS_Shaper *shaper, ASS_Renderer *render_priv,
+     for (i = 0; i < len; i++) {
+         GlyphInfo *info = glyphs + i;
+         if (!info->drawing_text.str && !info->skip) {
+-            // get font face and glyph index
+             ass_font_get_index(render_priv->fontselect, info->font,
+                     info->symbol, &info->face_index, &info->glyph_index);
+         }
+@@ -1048,7 +1078,7 @@ bool ass_shaper_shape(ASS_Shaper *shaper, TextInfo *text_info)
  /**
   * \brief Create a new shaper instance
   */
@@ -2100,8 +2330,8 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
  {
      assert(metrics_cache);
  
-@@ -1031,6 +1076,7 @@ ASS_Shaper *ass_shaper_new(Cache *metrics_cache, Cache *face_size_metrics_cache)
-         goto error;
+@@ -1061,6 +1091,7 @@ ASS_Shaper *ass_shaper_new(Cache *metrics_cache, Cache *face_size_metrics_cache)
+     init_features(shaper);
      shaper->face_size_metrics_cache = face_size_metrics_cache;
      shaper->metrics_cache = metrics_cache;
 +    shaper->cache_client = cache_client;
@@ -2109,7 +2339,7 @@ index d733d5d0aeac7dd7888d66c3e3018b9d0d97c251..070a35e2bb70f01afe6150c6fb9f2f34
      hb_font_funcs_t *funcs = shaper->font_funcs = hb_font_funcs_create();
      if (hb_font_funcs_is_immutable(funcs))
 diff --git a/libass/ass_shaper.h b/libass/ass_shaper.h
-index 06f868d84af44d7f26a38746ba02a14f20db440d..3167c42c82299a2a907d6554264eea49fee7a1c2 100644
+index 06f868d..3167c42 100644
 --- a/libass/ass_shaper.h
 +++ b/libass/ass_shaper.h
 @@ -31,7 +31,7 @@ typedef struct ass_shaper ASS_Shaper;
@@ -2123,7 +2353,7 @@ index 06f868d84af44d7f26a38746ba02a14f20db440d..3167c42c82299a2a907d6554264eea49
  void ass_shaper_set_kerning(ASS_Shaper *shaper, bool kern);
 diff --git a/libass/ass_threading.h b/libass/ass_threading.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..2adbfb44434366b96a12b4ed9233c20e040e6c9c
+index 0000000..9587835
 --- /dev/null
 +++ b/libass/ass_threading.h
 @@ -0,0 +1,342 @@
@@ -2470,7 +2700,7 @@ index 0000000000000000000000000000000000000000..2adbfb44434366b96a12b4ed9233c20e
 +
 +#endif                          /* LIBASS_THREADING_H */
 diff --git a/libass/ass_utils.c b/libass/ass_utils.c
-index d1e4c8f167c23d641018ee0731813923d566be59..71d0399329e1db54d793c9bff50a9f5cab9fbaa8 100644
+index f85ff4f..fbac021 100644
 --- a/libass/ass_utils.c
 +++ b/libass/ass_utils.c
 @@ -29,6 +29,7 @@
@@ -2479,9 +2709,9 @@ index d1e4c8f167c23d641018ee0731813923d566be59..71d0399329e1db54d793c9bff50a9f5c
  #include "ass_string.h"
 +#include "ass_threading.h"
  
- // Fallbacks
- #ifndef HAVE_STRDUP
-@@ -185,10 +186,20 @@ void *ass_try_realloc_array(void *ptr, size_t nmemb, size_t size)
+ #define SCRATCH_BUFFER_ALIGNMENT 32
+ 
+@@ -204,10 +205,20 @@ void *ass_try_realloc_array(void *ptr, size_t nmemb, size_t size)
  
  void ass_msg(ASS_Library *priv, int lvl, const char *fmt, ...)
  {
@@ -2503,7 +2733,7 @@ index d1e4c8f167c23d641018ee0731813923d566be59..71d0399329e1db54d793c9bff50a9f5c
  
  unsigned ass_utf8_get_char(char **str)
 diff --git a/libass/libass.sym b/libass/libass.sym
-index 4cc6215e28bd9ef0b7015970a3b525ad0c1d32db..a8c423e3d5b46d6f00e473aa9e21e4c0a3fa15b9 100644
+index 4cc6215..a8c423e 100644
 --- a/libass/libass.sym
 +++ b/libass/libass.sym
 @@ -8,6 +8,7 @@ ass_renderer_init
@@ -2515,7 +2745,7 @@ index 4cc6215e28bd9ef0b7015970a3b525ad0c1d32db..a8c423e3d5b46d6f00e473aa9e21e4c0
  ass_set_use_margins
  ass_set_aspect_ratio
 diff --git a/meson.build b/meson.build
-index 56e9a593be4a5534c05fb38eb727dcf0f16572fa..1272889c9ec62fd91ccddf94f37147893337020c 100644
+index 56e9a59..1272889 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -4,7 +4,7 @@ project(
@@ -2642,7 +2872,7 @@ index 56e9a593be4a5534c05fb38eb727dcf0f16572fa..1272889c9ec62fd91ccddf94f3714789
  summary('ASM optimizations', enable_asm, bool_yn: true)
 +summary('Threading', enable_threads, bool_yn: true)
 diff --git a/meson_options.txt b/meson_options.txt
-index ff560dad9573a0936b7ffc98f3ac94c285104c36..678e18348407ea0b9800e5be35035bcef0e2969b 100644
+index ff560da..678e183 100644
 --- a/meson_options.txt
 +++ b/meson_options.txt
 @@ -7,6 +7,8 @@ option('art-samples', type: 'string', description: 'Path to the root of regressi
