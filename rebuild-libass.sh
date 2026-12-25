@@ -233,7 +233,7 @@ libass_version_hex="$(sed -n 's/^#define LIBASS_VERSION[[:space:]]\+//p' "$sourc
 	exit 1
 }
 wrapper_version="$(sed -n 's/^VERSION_NAME=//p' "$repo/gradle.properties" | head -n 1 | tr -d '\r[:space:]')"
-[[ "$wrapper_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-thor$ ]] || {
+[[ "$wrapper_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-rc[0-9]+)?-thor$ ]] || {
     echo "Invalid libass Android version: $wrapper_version" >&2
     exit 1
 }
