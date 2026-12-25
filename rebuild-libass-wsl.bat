@@ -9,5 +9,5 @@ if not defined WSL_REPO (
     exit /b 1
 )
 
-wsl.exe bash "%WSL_REPO%/rebuild-libass-wsl.sh"
+wsl.exe bash "%WSL_REPO%/rebuild-libass.sh"
 exit /b %ERRORLEVEL%

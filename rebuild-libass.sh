@@ -8,38 +8,42 @@ android_ndk_version="$(sed -n 's/^androidNdkVersion=//p' "$repo/gradle.propertie
     exit 1
 }
 
-required_tools=(java git autoreconf autoconf automake libtoolize autopoint gperf make curl unzip pkg-config perl python3 ninja)
+required_tools=(java javac jar cc c++ git autoreconf autoconf automake libtoolize autopoint gettext gperf make curl unzip pkg-config perl python3 ninja)
 android_sdk_packages=(
     "platform-tools"
-    "platforms;android-36"
+    "platforms;android-37.0"
     "build-tools;36.0.0"
     "cmake;3.31.6"
     "ndk;$android_ndk_version"
 )
 
 missing_tools() {
-    local missing=()
+    local tool missing=()
     for tool in "${required_tools[@]}"; do
         command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
     done
-    ((${#missing[@]})) && printf '%s\n' "${missing[@]}"
+    if ((${#missing[@]})); then
+        printf '%s\n' "${missing[@]}"
+    fi
 }
 
 install_missing_tools() {
+    local tool missing apt_packages pacman_packages
     mapfile -t missing < <(missing_tools)
     ((${#missing[@]} == 0)) && return
 
-    echo "Missing WSL tools: ${missing[*]}"
-    echo "Installing missing packages may ask for your WSL sudo password."
-    if ! sudo -v; then
-        echo "Sudo authentication failed."
-        exit 1
+    echo "Missing Linux tools: ${missing[*]}"
+    local elevate=()
+    if ((EUID != 0)); then
+        command -v sudo >/dev/null || { echo "Install the missing tools as root or install sudo." >&2; exit 1; }
+        elevate=(sudo)
     fi
     if command -v apt-get >/dev/null 2>&1; then
         apt_packages=()
         for tool in "${missing[@]}"; do
             case "$tool" in
-                java) apt_packages+=(openjdk-21-jdk) ;;
+                cc|c++|make) apt_packages+=(build-essential) ;;
+                java|javac|jar) apt_packages+=(openjdk-21-jdk) ;;
                 autoreconf | autoconf) apt_packages+=(autoconf) ;;
                 automake) apt_packages+=(automake) ;;
                 libtoolize) apt_packages+=(libtool) ;;
@@ -49,20 +53,17 @@ install_missing_tools() {
             esac
         done
         mapfile -t apt_packages < <(printf '%s\n' "${apt_packages[@]}" | sort -u)
-        apt_missing=()
-        for package in "${apt_packages[@]}"; do
-            dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q "install ok installed" || apt_missing+=("$package")
-        done
-        if ((${#apt_missing[@]})); then
-            sudo apt-get update
-            sudo apt-get install -y "${apt_missing[@]}" ||
-                sudo apt-get install -y "${apt_missing[@]/openjdk-21-jdk/default-jdk}"
-        fi
+        "${elevate[@]}" apt-get update
+        "${elevate[@]}" apt-get install -y "${apt_packages[@]}" ||
+            "${elevate[@]}" apt-get install -y "${apt_packages[@]/openjdk-21-jdk/default-jdk}"
     elif command -v pacman >/dev/null 2>&1; then
         pacman_packages=()
         for tool in "${missing[@]}"; do
             case "$tool" in
-                java) pacman_packages+=(jdk21-openjdk) ;;
+                cc|c++) pacman_packages+=(gcc) ;;
+                python3) pacman_packages+=(python) ;;
+                autopoint) pacman_packages+=(gettext) ;;
+                java|javac|jar) pacman_packages+=(jdk21-openjdk) ;;
                 autoreconf | autoconf) pacman_packages+=(autoconf) ;;
                 libtoolize) pacman_packages+=(libtool) ;;
                 pkg-config) pacman_packages+=(pkgconf) ;;
@@ -70,19 +71,15 @@ install_missing_tools() {
             esac
         done
         mapfile -t pacman_packages < <(printf '%s\n' "${pacman_packages[@]}" | sort -u)
-        pacman_missing=()
-        for package in "${pacman_packages[@]}"; do
-            pacman -Q "$package" >/dev/null 2>&1 || pacman_missing+=("$package")
-        done
-        ((${#pacman_missing[@]})) && sudo pacman -Sy --needed --noconfirm "${pacman_missing[@]}"
+        "${elevate[@]}" pacman -S --needed --noconfirm "${pacman_packages[@]}"
     else
-        echo "Unsupported WSL distro. Install these tools manually: ${required_tools[*]}"
+        echo "Unsupported Linux distro. Install these tools manually: ${missing[*]}"
         exit 1
     fi
 
     mapfile -t missing < <(missing_tools)
     if ((${#missing[@]})); then
-        echo "Still missing WSL tools after install: ${missing[*]}"
+        echo "Still missing Linux tools after install: ${missing[*]}"
         exit 1
     fi
 }
@@ -104,26 +101,10 @@ export LIBASS_MESON="$meson_root/meson.py"
 
 install_android_sdk() {
     local sdk_root="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/android-sdk}}"
-    local sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
-    local android_cli="$sdk_root/cmdline-tools/latest/bin/android"
-
-    if [[ "$sdk_root" == /mnt/* && ! -x "$sdk_root/build-tools/36.0.0/aapt" ]]; then
+    if [[ -f "$sdk_root/platform-tools/adb.exe" && ! -x "$sdk_root/platform-tools/adb" ]]; then
         sdk_root="$HOME/android-sdk"
-        sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
-        android_cli="$sdk_root/cmdline-tools/latest/bin/android"
     fi
-
-    if [[ ! -x "$sdkmanager" ]]; then
-        local tmp_zip
-        tmp_zip="$(mktemp)"
-        mkdir -p "$sdk_root/cmdline-tools"
-        curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip" -o "$tmp_zip"
-        rm -rf "$sdk_root/cmdline-tools/latest"
-        unzip -q "$tmp_zip" -d "$sdk_root/cmdline-tools"
-        mv "$sdk_root/cmdline-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest"
-        rm -f "$tmp_zip"
-    fi
-
+    local sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
     export ANDROID_HOME="$sdk_root"
     export ANDROID_SDK_ROOT="$sdk_root"
 
@@ -133,37 +114,40 @@ install_android_sdk() {
             platforms\;android-*) [[ -f "$sdk_root/platforms/${1#platforms;}/android.jar" ]] ;;
             build-tools\;*) [[ -x "$sdk_root/build-tools/${1#build-tools;}/aapt" ]] ;;
             cmake\;*) [[ -x "$sdk_root/cmake/${1#cmake;}/bin/cmake" ]] ;;
-            ndk\;*) [[ -f "$sdk_root/ndk/${1#ndk;}/source.properties" ]] ;;
+            ndk\;*) [[ -x "$sdk_root/ndk/${1#ndk;}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" &&
+                       -x "$sdk_root/ndk/${1#ndk;}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" ]] ;;
             *) return 1 ;;
         esac
     }
 
-    android_cli_package_name() {
-        case "$1" in
-            platform-tools) printf '%s\n' "$1" ;;
-            platforms\;android-*) printf 'platforms/%s\n' "${1#platforms;}" ;;
-            build-tools\;*) printf 'build-tools/%s\n' "${1#build-tools;}" ;;
-            cmake\;*) printf 'cmake/%s\n' "${1#cmake;}" ;;
-            ndk\;*) printf 'ndk/%s\n' "${1#ndk;}" ;;
-            *) return 1 ;;
-        esac
-    }
-
-    sdk_missing=()
-    sdk_install_args=()
+    local sdk_missing=() package
     for package in "${android_sdk_packages[@]}"; do
-        if ! android_sdk_package_installed "$package"; then
-            sdk_missing+=("$package")
-            sdk_install_args+=("$(android_cli_package_name "$package")")
-        fi
+        android_sdk_package_installed "$package" || sdk_missing+=("$package")
     done
+    ((${#sdk_missing[@]} == 0)) && return
 
-    if ((${#sdk_missing[@]})); then
-        echo "Installing Android SDK packages: ${sdk_install_args[*]}"
-        set +o pipefail
-        yes | "$android_cli" --no-metrics sdk install "${sdk_install_args[@]}"
-        set -o pipefail
+    if [[ ! -x "$sdkmanager" ]]; then
+        if [[ -e "$sdk_root/cmdline-tools/latest" ]]; then
+            echo "Missing executable $sdkmanager. Repair the existing command-line tools." >&2
+            exit 1
+        fi
+        local tmp_zip
+        tmp_zip="$(mktemp)"
+        mkdir -p "$sdk_root/cmdline-tools"
+        curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip" -o "$tmp_zip"
+
+        unzip -q "$tmp_zip" -d "$sdk_root/cmdline-tools"
+        mv "$sdk_root/cmdline-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest"
+        rm -f "$tmp_zip"
     fi
+
+    echo "Installing Android SDK packages: ${sdk_missing[*]}"
+    set +o pipefail
+    yes | "$sdkmanager" --sdk_root="$sdk_root" "${sdk_missing[@]}"
+    set -o pipefail
+    for package in "${sdk_missing[@]}"; do
+        android_sdk_package_installed "$package" || { echo "Missing after install: $package" >&2; exit 1; }
+    done
 }
 
 install_android_sdk
@@ -178,7 +162,7 @@ if [[ -f "$local_properties" ]]; then
 fi
 
 restore_local_configuration() {
-    rm -f "$repo/.gradlew-wsl"
+    rm -f "$repo/.gradlew-linux"
     if $had_local_properties; then
         cp "$local_properties_backup" "$local_properties"
     else
@@ -189,8 +173,8 @@ restore_local_configuration() {
 trap restore_local_configuration EXIT
 
 printf 'sdk.dir=%s\n' "$ANDROID_SDK_ROOT" > local.properties
-tr -d '\r' < gradlew > .gradlew-wsl
-chmod +x .gradlew-wsl
+tr -d '\r' < gradlew > .gradlew-linux
+chmod +x .gradlew-linux
 
 sources_dir="$repo/lib_ass/src/main/cpp/sources"
 rm -rf "$sources_dir"
@@ -220,8 +204,8 @@ perl -pi -e 's/\r$//' \
     "$sources_dir/expat/expat/Makefile.am" \
     "$sources_dir/expat/expat/configure.ac" \
     "$sources_dir/expat/expat/conftools/get-version.sh"
-./.gradlew-wsl :lib_ass:clean
-./.gradlew-wsl :lib_ass:applyLibassPatches
+./.gradlew-linux :lib_ass:clean
+./.gradlew-linux :lib_ass:applyLibassPatches
 
 libass_commit="$(git -C "$sources_dir/ass" rev-parse HEAD)"
 [[ "$libass_commit" =~ ^[0-9a-f]{40}$ ]] || {
@@ -260,7 +244,7 @@ provider_version="$wrapper_version.${libass_commit:0:12}"
 (cd "$sources_dir/ass" && ./autogen.sh)
 (cd "$sources_dir/expat/expat" && tr -d '\r' < ./buildconf.sh | bash)
 
-./.gradlew-wsl :lib_ass:assembleRelease
+./.gradlew-linux :lib_ass:assembleRelease
 
 mkdir -p OUTPUT
 provider_aar="$repo/OUTPUT/lib_ass-release.aar"

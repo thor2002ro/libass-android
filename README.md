@@ -70,10 +70,10 @@ The batch file forwards the repository path to WSL2 and runs the Linux build the
 Run:
 
 ```bash
-./rebuild-libass-wsl.sh
+./rebuild-libass.sh
 ```
 
-The script supports Debian/Ubuntu-style `apt` systems and Arch-style `pacman` systems for missing tools. On other distributions, install the tools listed by the script manually.
+The script checks for a JDK, host compilers, and build tools. It installs missing Android SDK packages, including API 37, CMake, and the Linux x86_64 NDK, and verifies them before building. It supports Debian/Ubuntu-style `apt` systems and Arch-style `pacman` systems for missing tools. On other distributions, install the tools listed by the script manually.
 
 ### Output
 

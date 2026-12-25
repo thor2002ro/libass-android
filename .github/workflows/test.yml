@@ -54,7 +54,7 @@ jobs:
         java-version: "21"
 
     - name: Build latest libass sources
-      run: ./rebuild-libass-wsl.sh
+      run: ./rebuild-libass.sh
 
     - name: Enable KVM
       run: |
