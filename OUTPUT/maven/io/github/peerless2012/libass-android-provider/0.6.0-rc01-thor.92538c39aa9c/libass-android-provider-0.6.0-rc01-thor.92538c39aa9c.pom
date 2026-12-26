@@ -3,6 +3,6 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.peerless2012</groupId>
   <artifactId>libass-android-provider</artifactId>
-  <version>0.5.1-thor.f61db567e659</version>
+  <version>0.6.0-rc01-thor.92538c39aa9c</version>
   <packaging>aar</packaging>
 </project>
