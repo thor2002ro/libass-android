@@ -124,7 +124,9 @@ tasks.configureEach {
 
 android {
     namespace = "io.github.peerless2012.ass"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     ndkVersion = providers.gradleProperty("androidNdkVersion").get()
 
     defaultConfig {

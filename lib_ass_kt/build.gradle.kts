@@ -11,7 +11,9 @@ val prebuiltLibassAar = rootProject.layout.projectDirectory.file("OUTPUT/lib_ass
 
 android {
     namespace = "io.github.peerless2012.ass.kt"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     ndkVersion = providers.gradleProperty("androidNdkVersion").get()
 
     defaultConfig {

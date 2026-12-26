@@ -11,7 +11,7 @@ android_ndk_version="$(sed -n 's/^androidNdkVersion=//p' "$repo/gradle.propertie
 required_tools=(java javac jar cc c++ git autoreconf autoconf automake libtoolize autopoint gettext gperf make curl unzip pkg-config perl python3 ninja)
 android_sdk_packages=(
     "platform-tools"
-    "platforms;android-37.0"
+    "platforms;android-37.1"
     "build-tools;36.0.0"
     "cmake;3.31.6"
     "ndk;$android_ndk_version"
